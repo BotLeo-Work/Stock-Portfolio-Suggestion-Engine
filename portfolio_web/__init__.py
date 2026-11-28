@@ -13,7 +13,7 @@ class ServiceUnavailable(Exception):
 
 def create_app(config=None):
     app = Flask(__name__)
-    app.config.from_mapping(DEMO_MODE=True, RESULT_BUILDER=None)
+    app.config.from_mapping(DEMO_MODE=True, RESULT_BUILDER=None, DEMO_NOTICE=None)
     if config:
         app.config.update(config)
 
@@ -31,6 +31,7 @@ def create_app(config=None):
             amount=request.form.get("amount", ""),
             profile=request.form.get("profile", "Balanced"),
             demo=current_app.config["DEMO_MODE"],
+            demo_notice=current_app.config["DEMO_NOTICE"],
         ), status
 
     @app.get("/")
