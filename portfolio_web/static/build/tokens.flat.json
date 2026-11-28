@@ -25,6 +25,8 @@
     "color.gain": "#066c40",
     "color.loss": "#ae2532",
     "color.scenario": "#eef2f7",
+    "color.gold": "#d7ba80",
+    "color.gold-ink": "#756037",
     "ui.font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
     "ui.font-mono": "ui-monospace, SFMono-Regular, Consolas, monospace",
     "ui.small": "0.8125rem",

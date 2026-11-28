@@ -10,7 +10,7 @@ h1 { font-size: var(--ui-title); }
 h2 { font-size: var(--ui-heading); }
 .topbar { background: var(--color-base); border-bottom: var(--ui-stroke) solid var(--color-shell-line); display: flex; align-items: center; justify-content: space-between; gap: var(--ui-md); padding: var(--ui-md) max(var(--ui-lg), calc((100% - var(--ui-max))/2)); }
 .brand { display: flex; align-items: center; gap: var(--ui-xs); font-weight: 750; font-size: var(--ui-lead); text-decoration: none; color: var(--color-on-base); }
-.brand-icon { color: var(--color-shell-accent); font-size: var(--ui-heading); }
+.brand-icon { color: var(--color-gold); font-size: var(--ui-heading); }
 .tag { color: var(--color-on-base-muted); font-size: var(--ui-label); }
 main { max-width: var(--ui-max); margin: auto; padding: var(--ui-xl) var(--ui-lg); }
 .intro { display: flex; align-items: end; justify-content: space-between; gap: var(--ui-lg); margin-bottom: var(--ui-lg); }
@@ -119,7 +119,9 @@ footer strong { color: var(--color-on-base); }
 
 /* The shell is dark; interactive panels use the fixed off-white reading surface. */
 .intro p:last-child, .reading-guide p { color: var(--color-on-base-muted); }
-.intro .eyebrow, .intro .text-link { color: var(--color-shell-accent); }
+.intro .text-link { color: var(--color-shell-accent); }
+.intro .eyebrow { color: var(--color-gold); }
+.allocation-story > .eyebrow, .empty > .eyebrow { color: var(--color-gold-ink); }
 .reading-guide h2 { color: var(--color-on-base); }
 .market-gain { color: var(--color-gain); }
 .market-loss { color: var(--color-loss); }

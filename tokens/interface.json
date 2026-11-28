@@ -99,6 +99,14 @@
     "scenario": {
       "$type": "color",
       "$value": "#eef2f7"
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "#d7ba80"
+    },
+    "gold-ink": {
+      "$type": "color",
+      "$value": "#756037"
     }
   },
   "ui": {

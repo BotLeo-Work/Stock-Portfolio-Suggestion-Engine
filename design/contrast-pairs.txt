@@ -16,3 +16,5 @@
 #ffffff #496b8d white on chart2
 #ffffff #586e85 white on chart3
 #ffffff #676f85 white on chart4
+#d7ba80 #111d2e gold on navy
+#756037 #f8fafc gold label on paper

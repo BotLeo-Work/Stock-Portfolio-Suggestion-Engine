@@ -98,3 +98,12 @@ metric-label CSS to direct children, preserving large coloured return values.
 of independently assessed design quality. Manual assessment B: stronger colour
 semantics and hierarchy; monochrome allocations need their ticker labels.
 CUA remains the browser verification method; no shoot.py/crit-board used.
+
+## Restrained gold accents
+
+User requested a premium gold secondary/tertiary accent. Gold is confined to the
+brand glyph, the intro eyebrow, and the allocation-section eyebrow. A pale gold
+is used on navy; a darker gold is used for small text on off-white. No metallic
+gradients, subscription badges, or invented premium-product claims. Blue stays
+the interactive accent; financial gains/losses keep their semantic colours.
+This is a scoped token refinement using the existing design brief and diagrams.
