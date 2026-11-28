@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Lab · Learn by exploring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to portfolio builder</a>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-icon" aria-hidden="true">▦</span> Portfolio Lab</a><span class="tag">An investing learning workspace</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">LEARN THROUGH ALLOCATION</p><h1>Build a portfolio. See the tradeoffs.</h1><p>Four stocks, different sectors, one investment to understand.</p></div><a class="text-link" href="#how-it-works">How to read your results</a></section>
+  {% if demo %}<aside class="notice"><strong>Interface preview</strong> · All returns, weights, and sector labels below are illustrative. The team's historical dataset and optimization service are not connected.</aside>{% endif %}
+  <div class="workspace" id="workspace" data-nsd-interaction="portfolio-builder">
+    <section class="card inputs" aria-labelledby="form-title"><p class="eyebrow">YOUR INPUTS</p><h2 id="form-title">Set your starting point</h2><p>Adjust these inputs to explore an allocation.</p>
+      {% if error %}<div class="error" role="alert" id="results">{{ error }}</div>{% endif %}
+      <form action="{{ url_for('suggest') }}#results" method="post">
+        <label for="amount">Investment amount <span>USD</span></label>
+        <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="1000.00" value="{{ amount }}" required aria-describedby="amount-help{% if error %} results{% endif %}">
+        <small id="amount-help">Enter a positive amount, up to two decimal places.</small>
+        <label for="profile">Risk profile</label>
+        <div class="select-wrap"><select id="profile" name="profile" required>{% for item in profiles %}<option value="{{ item }}" {% if profile == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></div>
+        <details class="profile-guide"><summary>What do the profiles mean?</summary><p><strong>Conservative</strong> Seeks lower historical volatility.</p><p><strong>Balanced</strong> Weighs historical return against volatility.</p><p><strong>Growth</strong> Prioritizes historical return within diversification limits.</p></details>
+        <button type="submit">{{ 'Explore sample portfolio' if demo else 'Explore portfolio' }}</button>
+      </form>
+      <p class="footnote">Fractional allocations assumed. Fees and taxes excluded.</p>
+    </section>
+    <div class="output" aria-live="polite" {% if result %}id="results" tabindex="-1"{% endif %}>
+    {% if result %}
+      <section class="card allocation-panel" data-nsd-anchor="diagram"><div class="section-head"><div><p class="eyebrow">{{ 'ILLUSTRATIVE RESULT' if demo else 'YOUR RESULTS' }}</p><h2>{{ result.profile }} portfolio</h2></div><span class="pill">{{ result.amount|money }} invested</span></div>
+        <div class="allocation-story"><p class="eyebrow">WHERE YOUR MONEY GOES</p><div class="allocation-strip" aria-hidden="true">{% for stock in result.holdings %}<span class="holding-tone-{{ loop.index }}" style="flex-grow: {{ stock.weight }}"></span>{% endfor %}</div><ol class="allocation-key">{% for stock in result.holdings %}<li><span class="swatch holding-tone-{{ loop.index }}" aria-hidden="true"></span><strong>{{ stock.ticker }}</strong><span>{{ stock.weight|percent }}</span></li>{% endfor %}</ol></div>
+        <div class="metrics"><div><span>Historical return</span><strong>{{ result.portfolio_return|percent }}</strong></div><div><span>Estimated final value</span><strong>{{ result.final_value|money }}</strong></div></div>
+        <p class="footnote">{{ result.data_period }} · {{ result.data_source }}</p>
+        <p class="scroll-hint">On a small screen, scroll the table to see all values.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Stock allocations, horizontally scrollable"><table><caption>Four selected stocks and their allocations</caption><thead><tr><th scope="col">Company / sector</th><th scope="col">Return</th><th scope="col">Weight</th><th scope="col">Allocation</th></tr></thead><tbody>{% for stock in result.holdings %}<tr><th scope="row"><strong>{{ stock.ticker }}</strong><span>{{ stock.company_name }}</span><small>{{ stock.sector }}</small></th><td>{{ stock.historical_return|percent }}</td><td>{{ stock.weight|percent }}</td><td>{{ stock.allocation|money }}</td></tr>{% endfor %}</tbody><tfoot><tr><th scope="row">Total allocated</th><td></td><td>100.00%</td><td>{{ result.amount|money }}</td></tr></tfoot></table></div>
+      </section>
+      <section class="card"><h2>Why this portfolio?</h2><p>{{ result.explanation }}</p><ul class="reasons">{% for stock in result.holdings %}<li><strong>{{ stock.ticker }}</strong> {{ stock.reason }}</li>{% endfor %}</ul></section>
+      <div class="result-pair"><section class="card"><p class="eyebrow">COMPARE ALLOCATIONS</p><h2>What if you split equally?</h2><p>Same four stocks, 25% in each.</p><dl><div><dt>Historical return</dt><dd>{{ result.equal_weight_return|percent }}</dd></div><div><dt>Estimated final value</dt><dd>{{ result.equal_weight_final_value|money }}</dd></div></dl><p class="footnote">Compare with {{ result.portfolio_return|percent }} and {{ result.final_value|money }} for the suggested allocation.</p></section>
+      <section class="card scenario"><p class="eyebrow">EXPLORE THE DOWNSIDE</p><h2>If every stock falls 10%</h2><p>A hypothetical drop from your original investment.</p><div class="downside-track" role="img" aria-label="90 percent of the original investment remains; 10 percent is lost"><span></span><span></span></div><dl><div><dt>Estimated loss</dt><dd>{{ result.decline_loss|money }}</dd></div><div><dt>Remaining value</dt><dd>{{ result.decline_remaining|money }}</dd></div></dl><p class="footnote">Diversification cannot prevent losses when all holdings fall together.</p></section></div>
+    {% else %}
+      <section class="card empty" data-nsd-anchor="diagram"><p class="eyebrow">THE IDEA IN ONE PICTURE</p><h2>One amount. Four pieces.</h2><p>Allocation is how you divide your investment.<br>Your profile helps determine the size of each piece.</p><div class="example-allocation" role="img" aria-label="Illustration of four equal allocations, 25 percent each"><span>25%</span><span>25%</span><span>25%</span><span>25%</span></div><p class="footnote">Equal-weight illustration · your result may use different weights</p><div class="learning-note"><strong>Different sectors broaden the mix.</strong><p>They can reduce concentration in one area. They cannot guarantee a profit or prevent losses.</p></div><p class="empty-prompt">Enter an amount and select a profile to see your four-stock example.</p></section>
+
+    {% endif %}
+    </div>
+  </div>
+  <section class="reading-guide" id="how-it-works"><h2>Read the result, understand the limits.</h2><div><p><strong>Allocation</strong> shows the share of your original amount assigned to each stock.</p><p><strong>Historical return</strong> describes the dataset period, not a prediction of what comes next.</p><p><strong>The downside scenario</strong> shows what a shared 10% drop would mean for your original investment.</p></div></section>
+  <footer><strong>Learning comes first.</strong> Educational information only. This app does not execute trades or guarantee returns. Historical results are not predictions. “Conservative” is relative to this stock-only model and does not mean loss-free.</footer>
+</main>
+</body>
+</html>

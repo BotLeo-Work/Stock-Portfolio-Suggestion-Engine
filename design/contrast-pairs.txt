@@ -1,0 +1,11 @@
+#182f36 #ffffff primary text
+#52666b #ffffff secondary text
+#52666b #f4f7f6 page secondary text
+#ffffff #08664f button and allocation 1
+#ffffff #386591 allocation 2
+#ffffff #a66520 allocation 3
+#ffffff #765b90 allocation 4
+#064b3a #e7f1ed sample notice
+#854019 #fff2e8 scenario label
+#a22c36 #fff0f1 error text
+#52666b #ffffff control border
