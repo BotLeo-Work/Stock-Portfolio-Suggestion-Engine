@@ -60,9 +60,9 @@ class GrowthStrategy(Strategy):
 
 
 STRATEGIES = {
-    "conservative": ConservativeStrategy(),
-    "balanced": BalancedStrategy(),
-    "growth": GrowthStrategy(),
+    "Conservative": ConservativeStrategy(),
+    "Balanced": BalancedStrategy(),
+    "Growth": GrowthStrategy(),
 }
 
 
@@ -96,7 +96,7 @@ def suggest_portfolio(analysis: StockAnalysis, profile: str) -> PortfolioSelecti
     Solver feasibility is checked to 1e-8; weights are never silently repaired.
     """
     if not isinstance(profile, str) or profile not in STRATEGIES:
-        raise ValueError("Choose conservative, balanced, or growth.")
+        raise ValueError("Choose Conservative, Balanced, or Growth.")
     returns, covariance = _validated_arrays(analysis)
     strategy = STRATEGIES[profile]
     order = sorted(range(len(analysis.tickers)), key=lambda i: analysis.tickers[i])
