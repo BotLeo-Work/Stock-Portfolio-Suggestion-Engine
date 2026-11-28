@@ -16,6 +16,22 @@
       "hue_family": "green",
       "surface_source": "declared",
       "date": "2026-11-27"
+    },
+    {
+      "project": "Portfolio Lab",
+      "register": "R1",
+      "surface": "mixed",
+      "display": "system",
+      "structure": "form,allocation,comparison,scenario",
+      "composition": "heading-and-panel",
+      "result_form": "diagram",
+      "language": "mixed;low;system;medium;soft;product;left;none;solid",
+      "market_language": "light;low;humanist;medium;soft;photo;left;none;solid",
+      "dir": "/Users/leowaskin/Documents/dev/work/Stock Portfolio Suggestion Engine/Stock Portfolio Suggestion Engine",
+      "hue": 212.0,
+      "hue_family": "teal-cyan",
+      "surface_source": "declared",
+      "date": "2026-11-27"
     }
   ]
 }

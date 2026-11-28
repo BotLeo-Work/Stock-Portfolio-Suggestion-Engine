@@ -2,75 +2,103 @@
   "color": {
     "ink": {
       "$type": "color",
-      "$value": "#182f36"
+      "$value": "#1c2b3b"
     },
     "muted": {
       "$type": "color",
-      "$value": "#52666b"
+      "$value": "#536477"
     },
     "base": {
       "$type": "color",
-      "$value": "#f4f7f6"
+      "$value": "#111d2e"
     },
     "paper": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#f8fafc"
     },
     "line": {
       "$type": "color",
-      "$value": "#d9e2df"
+      "$value": "#d3dce6"
     },
     "strong": {
       "$type": "color",
-      "$value": "#52666b"
+      "$value": "#536477"
     },
     "brand": {
       "$type": "color",
-      "$value": "#08664f"
+      "$value": "#3b6086"
     },
     "hover": {
       "$type": "color",
-      "$value": "#064b3a"
+      "$value": "#2d4b6a"
     },
     "soft": {
       "$type": "color",
-      "$value": "#e7f1ed"
+      "$value": "#e9eff6"
     },
     "warning": {
       "$type": "color",
-      "$value": "#854019"
+      "$value": "#805013"
     },
     "warn-bg": {
       "$type": "color",
-      "$value": "#fff2e8"
+      "$value": "#fff4dd"
     },
     "error": {
       "$type": "color",
-      "$value": "#a22c36"
+      "$value": "#805013"
     },
     "error-bg": {
       "$type": "color",
-      "$value": "#fff0f1"
+      "$value": "#fff4dd"
     },
     "chart1": {
       "$type": "color",
-      "$value": "#08664f"
+      "$value": "#304f70"
     },
     "chart2": {
       "$type": "color",
-      "$value": "#386591"
+      "$value": "#496b8d"
     },
     "chart3": {
       "$type": "color",
-      "$value": "#a66520"
+      "$value": "#586e85"
     },
     "chart4": {
       "$type": "color",
-      "$value": "#765b90"
+      "$value": "#676f85"
     },
     "white": {
       "$type": "color",
       "$value": "#ffffff"
+    },
+    "on-base": {
+      "$type": "color",
+      "$value": "#f1f5fa"
+    },
+    "on-base-muted": {
+      "$type": "color",
+      "$value": "#d0dae7"
+    },
+    "shell-line": {
+      "$type": "color",
+      "$value": "#34455c"
+    },
+    "shell-accent": {
+      "$type": "color",
+      "$value": "#bfd3ea"
+    },
+    "gain": {
+      "$type": "color",
+      "$value": "#066c40"
+    },
+    "loss": {
+      "$type": "color",
+      "$value": "#ae2532"
+    },
+    "scenario": {
+      "$type": "color",
+      "$value": "#eef2f7"
     }
   },
   "ui": {

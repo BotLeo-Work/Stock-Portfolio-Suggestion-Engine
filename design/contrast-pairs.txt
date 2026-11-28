@@ -1,11 +1,18 @@
-#182f36 #ffffff primary text
-#52666b #ffffff secondary text
-#52666b #f4f7f6 page secondary text
-#ffffff #08664f button and allocation 1
-#ffffff #386591 allocation 2
-#ffffff #a66520 allocation 3
-#ffffff #765b90 allocation 4
-#064b3a #e7f1ed sample notice
-#854019 #fff2e8 scenario label
-#a22c36 #fff0f1 error text
-#52666b #ffffff control border
+#1c2b3b #f8fafc ink on paper
+#536477 #f8fafc muted on paper
+#f1f5fa #111d2e on-base on base
+#d0dae7 #111d2e on-base-muted on base
+#bfd3ea #111d2e shell-accent on base
+#ffffff #3b6086 white on brand
+#ffffff #2d4b6a white on hover
+#3b6086 #f8fafc brand on paper
+#2d4b6a #e9eff6 hover on soft
+#805013 #fff4dd error on error-bg
+#536477 #f8fafc strong on paper
+#066c40 #f8fafc gain on paper
+#ae2532 #f8fafc loss on paper
+#ae2532 #eef2f7 loss on scenario
+#ffffff #304f70 white on chart1
+#ffffff #496b8d white on chart2
+#ffffff #586e85 white on chart3
+#ffffff #676f85 white on chart4

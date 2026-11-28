@@ -39,6 +39,8 @@ acceptance tests remain the other module owners' responsibility.
 
 ### Interface design
 
+The interface uses a navy base, off-white panels, and muted blue controls. Green
+and red identify market gains and losses only; form errors use amber.
 The no-slop-design refinement adds labelled allocation diagrams, a compact form,
 profile explanations on demand, a downside graphic, and direct result navigation
 on submission. Styles consume generated tokens from `tokens/interface.json`.

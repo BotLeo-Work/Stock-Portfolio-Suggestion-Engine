@@ -16,3 +16,10 @@
   keyboard path, retained errors, contrast checks, existing tests passing.
 - Pending user intake: locale, brand, memorable thing, ambition; above defaults apply
   until answered. No assumed endorsements, metrics, or real historical results.
+
+## User-directed palette refinement
+
+The user explicitly selected a deep navy/charcoal base, crisp off-white reading
+surfaces, and muted trust-blue accent. Green/red are exclusively market gain/loss
+semantics. Keep the existing English/USD audience, R1/I2 interaction, and allocation
+anchor. This is a scoped refinement, not a new research or identity engagement.

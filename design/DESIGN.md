@@ -73,3 +73,28 @@ Composition checkpoint: about eight minutes; visual QA followed. The refinement
 retains the original green identity, improves task hierarchy, and replaces the
 ornamental chart with a meaningful diagram. No unverified A+ claim.
 
+
+## Navy / trust-blue refinement — 2026-11-27
+
+User-directed palette supersedes the earlier green identity: deep navy shell,
+off-white panels, muted blue actions, blue/slate categorical graphics. Green and
+red are reserved for positive/negative returns and the explicit loss segment;
+zero returns stay neutral. Form validation is amber, not market red. Numeric signs
+and labels retain meaning without colour. Financial values and service contract
+are unchanged.
+
+Direction checkpoint: roughly one minute, scoped Standard R1 refinement.
+Composition checkpoint: roughly three minutes. Existing diagram anchor retained.
+No new competitor research was required for the explicit palette instruction;
+prior research remains context. Surface is mixed, by eye, not pixel-measured.
+Design language: mixed;low;system;medium;soft;product;left;none;solid
+Departs on: surface/chroma at user's explicit request. Existing composition is
+retained deliberately for this same product rather than diverging for novelty.
+
+Review: desktop and 375px phone inspected in CUA; phone width=375 and document
+width=375. Return styling issue discovered in review was corrected by scoping
+metric-label CSS to direct children, preserving large coloured return values.
+18 contrast pairs checked; 30 tests pass. Lint grade A is mechanical, not a claim
+of independently assessed design quality. Manual assessment B: stronger colour
+semantics and hierarchy; monochrome allocations need their ticker labels.
+CUA remains the browser verification method; no shoot.py/crit-board used.
