@@ -1,0 +1,4 @@
+# Only for re-running portfolio_data/acquire.py. The app and tests do not need these.
+-r requirements.txt
+yfinance==1.8.0
+pandas==3.1.1

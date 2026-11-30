@@ -1,0 +1,65 @@
+{
+  "sha256": {
+    "prices.csv": "7bceb800278e71ba2b8b068649fa7f5bb67f2dc05963666b974c5281ea5b2c9e",
+    "metadata.csv": "253b3c3195e7c79206b0469ec0c2976e1dde72b87de6e829cdca9318d78f580c"
+  },
+  "dataset_id": "sha256:157ccdb982fe",
+  "source": "Yahoo Finance via the yfinance library",
+  "price_field": "Adj Close",
+  "download_options": {
+    "auto_adjust": false,
+    "actions": false,
+    "interval": "1d",
+    "repair": false,
+    "rounding": false
+  },
+  "requested_start": "2025-01-01",
+  "requested_end_exclusive": "2026-01-01",
+  "actual_first_date": "2025-01-02",
+  "actual_last_date": "2025-12-31",
+  "row_count": 250,
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "GOOGL",
+    "JPM",
+    "BAC",
+    "WFC",
+    "GS",
+    "DE",
+    "ADM",
+    "TSN",
+    "BG",
+    "JNJ",
+    "PFE",
+    "MRK",
+    "ABBV"
+  ],
+  "missing_cells": {
+    "AAPL": 0,
+    "MSFT": 0,
+    "NVDA": 0,
+    "GOOGL": 0,
+    "JPM": 0,
+    "BAC": 0,
+    "WFC": 0,
+    "GS": 0,
+    "DE": 0,
+    "ADM": 0,
+    "TSN": 0,
+    "BG": 0,
+    "JNJ": 0,
+    "PFE": 0,
+    "MRK": 0,
+    "ABBV": 0
+  },
+  "retrieved_at_utc": "2026-11-30T10:16:23+00:00",
+  "versions": {
+    "python": "3.12.10",
+    "yfinance": "1.8.0",
+    "pandas": "3.1.1"
+  },
+  "cleaning": "None at acquisition. Raw values; blanks are missing data. Validation and date alignment happen in load_dataset().",
+  "note": "Provider revises adjusted prices retroactively; these committed files, not a re-download, are the source of truth."
+}

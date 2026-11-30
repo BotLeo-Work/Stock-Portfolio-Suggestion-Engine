@@ -1,0 +1,17 @@
+ticker,company_name,sector,industry,currency
+AAPL,Apple Inc.,Technology,Consumer Electronics,USD
+MSFT,Microsoft Corporation,Technology,Software - Infrastructure,USD
+NVDA,NVIDIA Corporation,Technology,Semiconductors,USD
+GOOGL,Alphabet Inc.,Communication Services,Internet Content & Information,USD
+JPM,JPMorgan Chase & Co.,Financial Services,Banks - Diversified,USD
+BAC,Bank of America Corporation,Financial Services,Banks - Diversified,USD
+WFC,Wells Fargo & Company,Financial Services,Banks - Diversified,USD
+GS,"The Goldman Sachs Group, Inc.",Financial Services,Capital Markets,USD
+DE,Deere & Company,Industrials,Farm & Heavy Construction Machinery,USD
+ADM,Archer-Daniels-Midland Company,Consumer Defensive,Farm Products,USD
+TSN,"Tyson Foods, Inc.",Consumer Defensive,Farm Products,USD
+BG,Bunge Global SA,Consumer Defensive,Farm Products,USD
+JNJ,Johnson & Johnson,Healthcare,Drug Manufacturers - General,USD
+PFE,Pfizer Inc.,Healthcare,Drug Manufacturers - General,USD
+MRK,"Merck & Co., Inc.",Healthcare,Drug Manufacturers - General,USD
+ABBV,AbbVie Inc.,Healthcare,Drug Manufacturers - General,USD

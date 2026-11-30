@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Frozen dataset: fixed LF endings so its SHA-256 fingerprint is identical on every OS
+*.csv text eol=lf
+*.json text eol=lf
