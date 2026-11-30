@@ -228,3 +228,24 @@ def test_committed_dataset_is_valid():
     assert (ds.prices > 0).all() and np.isfinite(ds.prices).all()
     assert all(ds.company_names) and all(ds.sectors)
     assert ds.data_period == f"{ds.dates[0]} to {ds.dates[-1]}"
+
+
+def test_committed_dataset_agrees_with_its_provenance():
+    ds = load_dataset()
+    p = ds.provenance
+    assert (ds.dates[0], ds.dates[-1]) == (p["actual_first_date"], p["actual_last_date"])
+    assert len(ds.dates) == p["row_count"]
+    assert set(p["missing_cells"].values()) == {0}
+
+
+def test_loading_and_analysis_work_without_network(monkeypatch):
+    # Acceptance criterion 8: normal use must run offline.
+    import socket
+    from portfolio_data import analyze_stocks
+
+    def blocked(*args, **kwargs):
+        raise AssertionError("network access attempted")
+    monkeypatch.setattr(socket, "socket", blocked)
+    monkeypatch.setattr(socket, "create_connection", blocked)
+    analysis = analyze_stocks(load_dataset())
+    assert len(analysis.tickers) == 16

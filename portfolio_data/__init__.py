@@ -13,3 +13,4 @@ TICKERS = (
 )
 
 from .dataset import Dataset, DatasetError, load_dataset  # noqa: E402  (needs TICKERS)
+from .analytics import analyze_stocks, load_analysis  # noqa: E402

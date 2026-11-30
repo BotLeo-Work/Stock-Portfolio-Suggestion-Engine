@@ -11,6 +11,15 @@ class StockAnalysis:
     historical_returns: np.ndarray  # decimal first-to-last returns, NOT daily means
     covariance: np.ndarray  # daily return sample covariance multiplied by 252
 
+    # Optional Member 1 outputs (see docs/stock-analysis-contract.md). The
+    # optimizer ignores them; synthetic fixtures may leave them as None.
+    volatility: np.ndarray | None = None  # sqrt(diag(covariance)), annualized
+    daily_returns: np.ndarray | None = None  # simple returns, shape (len(dates) - 1, n)
+    dates: tuple[str, ...] | None = None  # ISO trading dates the prices cover
+    data_period: str | None = None  # "YYYY-MM-DD to YYYY-MM-DD", for display
+    data_source: str | None = None  # provider, price field, retrieval, dataset_id
+    dataset_id: str | None = None  # "sha256:<12 hex>"; use as the cache key
+
 
 @dataclass(frozen=True)
 class PortfolioSelection:
