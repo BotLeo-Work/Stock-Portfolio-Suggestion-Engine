@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-30",
+  "base_commit": "15e1898150e6f85cd8fe30ef997f3ce2ddd17e68",
+  "branch": "codex/member4-final-verification",
+  "scope": "PR #2 base plus Member 4 documentation, dev-dependency and rendered-table acceptance tests",
+  "command": "python -m pytest -q -ra --junitxml=/tmp/portfolio-final-results.xml",
+  "tests": 313,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 25.32,
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS arm64",
+    "Flask": "3.1.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "3.1.1",
+    "pytest": "9.2.0"
+  },
+  "test_counts_by_module": {
+    "test_acquire": 8,
+    "test_analytics": 14,
+    "test_calculations": 64,
+    "test_contracts": 4,
+    "test_dataset": 43,
+    "test_demo": 6,
+    "test_integration": 20,
+    "test_optimizer": 32,
+    "test_optimizer_preview": 15,
+    "test_service": 74,
+    "test_web": 30,
+    "test_web_real_data": 3
+  },
+  "source_and_test_sha256": "d4d2dfe2d626d42942d1e17cd724d2a0b92765b876b6434a80c03876166ef534",
+  "source_hash_scope": "Sorted rg --files paths under portfolio_data, portfolio_optimizer, portfolio_service, portfolio_web, tests; each path then file bytes; excludes ignored caches",
+  "remote_ci_for_local_changes": "Not run; changes not pushed",
+  "isolated_setup_check": {
+    "method": "source copy, new virtualenv, install requirements-dev.txt, run python -m pytest -q -ra",
+    "tests": 313,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 29.69
+  }
+}

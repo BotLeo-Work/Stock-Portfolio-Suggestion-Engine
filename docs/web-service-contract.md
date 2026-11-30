@@ -1,34 +1,37 @@
-# Proposed web/service contract — for Member 3 review
+# Integrated web/service contract
 
 Member 4 owns `portfolio_web/`, the web tests, and application setup. The sample
 adapter in `portfolio_web/demo.py` is synthetic UI scaffolding, not a completed
 portfolio strategy or verified market dataset. Its four tickers come from the
-team's selected 16-stock pool. All metadata and returns must be replaced by
+team's selected 16-stock pool. The real application obtains metadata and returns from
 Member 1's verified dataset through Member 3's service.
 
 ## Connect the real service
 
 The Flask application factory accepts a callable in `RESULT_BUILDER`. This
 avoids assuming Member 3's module location or duplicating that member's service.
-Create a small entrypoint when the service is ready:
+The integration entrypoint is already implemented:
 
-```python
-from portfolio_web import create_app
-from your_actual_service_module import build_result
-
-app = create_app({"DEMO_MODE": False, "RESULT_BUILDER": build_result})
+```bash
+python -m flask --app portfolio_service.app:create_real_app run
 ```
 
-`your_actual_service_module` is a placeholder: replace it with Member 3's agreed
-import path. Run that entrypoint with Flask. Never disable the demo banner while
-using sample data. With demo mode off and no builder, submissions return 503.
+`portfolio_service.app.load_real_dataset()` adapts `portfolio_data.load_analysis()`
+to `MarketDataset`. `create_service_app` injects a callable `PortfolioService` into
+`portfolio_web.create_app`, with `DEMO_MODE=False`. The service validates inputs,
+loads/caches the frozen dataset and selections, and returns the mapping below.
+
+Synthetic modes are explicit: `portfolio_web:create_app` (UI fixture) and
+`portfolio_service.app:create_synthetic_app` (synthetic optimizer/service). Keep
+their banner enabled. With demo mode off and no builder, submissions return 503.
 
 ## Inputs and result
 
-Call: `build_result(amount: Decimal, profile: str) -> dict`.
+Call: `PortfolioService.build_result(amount: Decimal, profile: str) -> dict`;
+the service instance is also callable with the same inputs.
 Profiles are exactly `Conservative`, `Balanced`, `Growth`. Amount is USD, positive,
 no more than $1 trillion, with at most two decimal places. Web validation is a
-first boundary; Member 3 should validate inputs for other callers too.
+first boundary; Member 3 also validates inputs for other callers.
 
 Return the following mapping. Money can be Decimal; returns/weights are numeric
 fractions (0.10 means 10%), not strings with currency or percent symbols.
@@ -82,12 +85,15 @@ Return only safe explanatory messages in ValueError. An adapter can translate
 Member 3's existing exception types to this contract. HTML output is escaped by
 Jinja. No login, database, external frontend assets, or runtime AI API is used.
 
-## Integration checklist
+## Integrated verification
 
-1. Agree on this proposed mapping with Member 3 before connecting the service.
-2. Replace fixtures with the actual service and disable demo mode together.
-3. Test every profile with Member 1's fixed data and Member 2's optimizer.
-4. Check allocations, dates, equal-weight comparison, errors, and downside values.
-5. Confirm the app still works with network access disabled.
+Real-data profile rendering, offline operation, unavailable-data errors, and
+cent/weight totals are covered by `tests/test_integration.py`. Member 4's final
+browser and test evidence is in [interface-verification.md](interface-verification.md).
+The service also supplies `raw_weight`, volatility values, and `decline_rate`;
+these additions do not change the required display fields. Historical performance
+uses full-precision `raw_weight`, while `weight` is rounded for display.
 
-These final integration checks remain pending until the other modules arrive.
+The dataset is frozen. After intentional data replacement, restart the app (or
+clear `load_analysis.cache_clear()` before `service.reload()`); service reload
+alone does not clear Member 1's analysis cache.
