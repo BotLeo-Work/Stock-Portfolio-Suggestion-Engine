@@ -11,3 +11,5 @@ TICKERS = (
     "DE", "ADM", "TSN", "BG",
     "JNJ", "PFE", "MRK", "ABBV",
 )
+
+from .dataset import Dataset, DatasetError, load_dataset  # noqa: E402  (needs TICKERS)
