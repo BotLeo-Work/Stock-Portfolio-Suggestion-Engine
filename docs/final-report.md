@@ -1,8 +1,8 @@
 # Stock Portfolio Suggestion Engine: Final Project Report
 
-**Team:** [Add team members’ names and roles]  
-**Course:** [Add course and section]  
-**Date:** [Add submission date]  
+**Team:** Barkath Mirza (Member 4: interface and integration verification); [Members 1–3: add names and roles]
+**Course:** [Add course and section]
+**Date:** [Add submission date]
 **Status:** Draft for team review; confirm the AI-use disclosure and reflection before submission.
 
 ## 1. Problem and target users
@@ -21,13 +21,13 @@ Each suggestion must contain four distinct stocks from at least three industry s
 
 The project is a local Flask web application backed by a fixed dataset. It considers 16 stocks and three profiles, using approximately one year of daily adjusted closing prices. It assumes fractional stock allocations, amounts denominated in US dollars, and no transaction fees or taxes. Users can enter positive amounts up to $1 trillion with at most two decimal places.
 
-The 10% scenario applies to the original amount, not the historical final value. An estimated final value represents what the initial investment would have become over the dataset period under the calculated historical return. It is not a forecast. The application does not provide personal financial advice, collect account information, connect to a brokerage, or update prices live.
+The 10% scenario applies to the original amount. Estimated final value describes the historical period; it is not a forecast. The application does not provide personal advice, brokerage access or live prices.
 
 ## 4. Data source and historical period
 
 Prices and company metadata were obtained from Yahoo Finance through the yfinance library. The dataset uses the Adjusted Close field, requested for calendar year 2025 with `auto_adjust=False`. Its common trading period is 2 January to 31 December 2025, containing 250 dates. The frozen files were retrieved on 30 November 2026 and are identified by `sha256:157ccdb982fe`.
 
-The selected pool is AAPL, MSFT, NVDA, GOOGL; JPM, BAC, WFC, GS; DE, ADM, TSN, BG; and JNJ, PFE, MRK, ABBV. Diversification uses Yahoo’s sector labels: Technology, Communication Services, Financial Services, Industrials, Consumer Defensive and Healthcare. For example, GOOGL is Communication Services and DE is Industrials. 
+The selected pool is AAPL, MSFT, NVDA, GOOGL; JPM, BAC, WFC, GS; DE, ADM, TSN, BG; and JNJ, PFE, MRK, ABBV. Diversification uses Yahoo’s sector labels: Technology, Communication Services, Financial Services, Industrials, Consumer Defensive and Healthcare. For example, GOOGL is Communication Services and DE is Industrials.
 
 The repository includes prices, metadata and provenance. Loading verifies fingerprints, sorts dates, collapses identical duplicates, rejects conflicting records and non-positive prices, and drops incomplete dates instead of inventing prices. At least 240 common dates are required; the committed dataset contained no gaps requiring removal. The frozen data supports reproducibility; the provider may revise prices later.
 
@@ -53,7 +53,7 @@ The profiles use the same data and constraints but different objectives:
 
 These objectives make profile differences explicit and testable under consistent diversification and position limits. The solver reports numerical solutions rather than a formal proof of global optimality. Profiles can select overlapping stocks, and Conservative remains a stock-only portfolio that can lose money.
 
-For a $1,000 input on the frozen dataset, the recorded results were Conservative: 27.55% historical return and $1,275.51 final value; Balanced: 54.37% and $1,543.68; Growth: 57.27% and $1,572.70. These figures describe the selected historical period only.
+For a $1,000 input on the frozen dataset, the recorded results were Conservative: 27.55% historical return and $1,275.51 final value; Balanced: 54.37% and $1,543.68; Growth: 57.27% and $1,572.70.
 
 ## 7. Architecture and application design
 
@@ -79,7 +79,7 @@ The five main modules and their responsibilities are:
 4. **Service and calculations (`portfolio_service`)** validate requests, call the optimizer, cache selections, calculate money, comparisons and downside scenarios, and provide results to the interface.
 5. **Web interface (`portfolio_web`)** handles Flask routes and renders the form, explanations, allocation table and educational disclosures with Jinja templates.
 
-The real application factory connects the dataset adapter to the service and injects the service as the result builder. A form submission passes amount and profile to that service; the resulting mapping is formatted by the template. Invalid inputs receive a user-facing error, while unavailable data is handled as a service error without exposing internal details.
+The application factory connects the dataset adapter and service. The form sends the amount and profile to the service, and the template formats its results. Invalid inputs and unavailable data receive safe errors.
 
 The **Strategy design pattern** separates Conservative, Balanced and Growth objectives behind a common optimization process. This lets a profile change the objective without duplicating validation and portfolio constraints. It also permits objective-specific tests and future extensions. The trade-off is additional abstraction and the need to keep strategies consistent with shared rules and validate solver results.
 
@@ -122,13 +122,15 @@ The interface provides readable results, keyboard focus support and reduced-moti
 
 ## 12. AI-assisted development
 
-Codex assisted Member 4 with the Flask interface, test and setup documentation, design refinements, code review and integration verification. The team reviewed and tested the outputs using the evidence described above. **[Members 1–3: confirm and add the tools used, their contributions and how their outputs were checked.]** The application does not call an AI API at runtime to choose stocks or generate its strategy.
+Codex assisted Barkath Mirza (Member 4) with the Flask interface, test and setup documentation, design refinements, code review and integration verification. These outputs were reviewed and tested using the evidence described above. **[Members 1–3: confirm and add the tools used, their contributions and how their outputs were checked.]** The application does not call an AI API at runtime to choose stocks or generate its strategy.
 
 ## 13. Final reflection
 
-The project brought together data validation, numerical optimization, financial calculations and an explanatory interface. Separating these concerns made it possible to test the calculations against independent examples and integrate the real dataset without relying on the visual interface alone. The work also showed why reproducible data, provider-defined sectors and careful rounding matter when presenting financial results to beginners.
+Separating data validation, optimization, calculations and the interface made independent testing and real-data integration possible. Reproducible data, provider-defined sectors and careful rounding all matter when explaining financial results to beginners.
 
-Future work should test the strategy on unseen data and evaluate explanations and accessibility with beginners. **[Team: add your own lessons learned and any specific collaboration challenges before submission.]**
+Barkath Mirza (Member 4): My work on the interface taught me that a clear design must also explain what the figures mean. Integrating the real data helped me see why the company, provider sector and historical period need to be displayed accurately, and why an attractive return must be accompanied by its limitations. Checking the three profiles, invalid inputs and allocation totals showed me the value of testing the complete user journey as well as individual calculations. I also learned to consider keyboard access, reduced motion and smaller screens while refining the interface. If I continued the project, I would test the explanations with beginners and examine results on unseen data.
+
+**[Members 1–3: add your own lessons learned and collaboration experiences before submission.]**
 
 ## Supporting project records
 
