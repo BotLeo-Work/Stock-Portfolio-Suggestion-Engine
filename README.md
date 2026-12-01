@@ -66,6 +66,18 @@ keyboard focus also keeps the active component visible. Content remains readable
 with JavaScript disabled. Run the four workspace behavior checks with
 `node --test tests/test_workspace_motion.cjs`.
 
+## Screenshots
+
+The following captures show the real-data application using the frozen 2025
+dataset. The portfolio examples use a hypothetical $1,000 Balanced profile;
+historical results are not predictions.
+
+![Home page](docs/screenshots/home.jpg)
+
+![Balanced portfolio results](docs/screenshots/balanced-results.jpg)
+
+![Equal-weight comparison and 10% downside scenario](docs/screenshots/comparison-downside.jpg)
+
 ## Features and strategy
 
 - Accepts a positive USD amount, up to $1 trillion and two decimal places, and
