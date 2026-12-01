@@ -40,6 +40,9 @@ The original UI fixture is still available explicitly with
 uses `portfolio_service.app:create_synthetic_app`. Both use synthetic data and
 keep their preview banner. Use `create_real_app` for the project demonstration.
 
+## Demo
+- https://www.loom.com/share/6b7ec99a51bd43f58c727d0cd3505121
+
 ## Animated home
 
 The home section uses locally served Three.js r180 for a four-piece allocation
@@ -65,6 +68,18 @@ repeating in either scroll direction. Reduced motion keeps content visible;
 keyboard focus also keeps the active component visible. Content remains readable
 with JavaScript disabled. Run the four workspace behavior checks with
 `node --test tests/test_workspace_motion.cjs`.
+
+## Screenshots
+
+The following captures show the real-data application using the frozen 2025
+dataset. The portfolio examples use a hypothetical $1,000 Balanced profile;
+historical results are not predictions.
+
+![Home page](docs/screenshots/home.jpg)
+
+![Balanced portfolio results](docs/screenshots/balanced-results.jpg)
+
+![Equal-weight comparison and 10% downside scenario](docs/screenshots/comparison-downside.jpg)
 
 ## Features and strategy
 
@@ -191,14 +206,34 @@ The team must supply these remaining items before submitting the repository URL:
 
 | Item | Status |
 |---|---|
-| Team-member names and roles | Names to be supplied by the team |
-| Final report | Shared deliverable; upload and link here |
+| Team-member names and roles | Barkath Mirza(Moduler 4), Andy Ngo (Module 2), Aarav Baphna (Module 3), and Connor Corona (Module 1) |
+| Final report | [Draft report (PDF)](docs/final-report.pdf) · [Editable source](docs/final-report.md); team review and details required |
 | Presentation (at most 6 slides / 5 minutes) | Shared deliverable; upload and link here |
-| Loom demonstration (at most 1 minute) | Record and add the URL here |
+| Loom demonstration (at most 1 minute) | https://www.loom.com/share/6b7ec99a51bd43f58c727d0cd3505121 |
 
-AI-use disclosure: Codex assisted with the Member 4 Flask interface, fixture,
+### Updating the report PDF
+
+Edit `docs/final-report.md` and merge the change into `main`. The **Update report
+PDF** GitHub Actions workflow regenerates and commits `docs/final-report.pdf` to
+`main`. The workflow requires repository Actions to have contents-write permission
+and branch protection to permit its bot to push; check the Actions run if the PDF
+does not update. Changes on feature branches appear in the PDF after merging.
+
+To regenerate locally before opening a pull request:
+
+```bash
+python -m pip install -r requirements-report.txt
+python scripts/render_report.py
+```
+
+Commit both the edited Markdown and regenerated PDF when using the local command.
+The PDF is generated; make text edits in the Markdown source.
+
+AI-use disclosure: Codex assisted Barkath Mirza (Member 4) with the Flask interface, fixture,
 route/rendering tests, CI/setup documentation, design refinements, PR review, and
-integration verification. Members 1–3 should confirm and add their own AI usage
+integration verification. Claude Code assisted Connor Corona (Member 1) with the
+stock analytics module, data validation/retrieval, requirements/design documentation, unit and
+integration testing. Members 2–3 should confirm and add their own AI usage
 before submission. Tests are evidence of behavior, not a claim of independent
 human authorship. No runtime AI calls are used.
 
