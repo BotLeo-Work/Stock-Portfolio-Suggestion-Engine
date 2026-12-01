@@ -192,7 +192,7 @@ The team must supply these remaining items before submitting the repository URL:
 | Item | Status |
 |---|---|
 | Team-member names and roles | Names to be supplied by the team |
-| Final report | Shared deliverable; upload and link here |
+| Final report | [Draft report](docs/final-report.md); team review and details required |
 | Presentation (at most 6 slides / 5 minutes) | Shared deliverable; upload and link here |
 | Loom demonstration (at most 1 minute) | Record and add the URL here |
 
