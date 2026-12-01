@@ -1,6 +1,9 @@
 # Module 2 — portfolio optimization
 
-Adapted to repository base `27e4f9eb4bd91cc8593215432b65c22d6033d6ca`.
+Originally adapted to base `27e4f9eb4bd91cc8593215432b65c22d6033d6ca`.
+The current integrated application is verified on merged main `97e27d8`.
+Run `python -m flask --app portfolio_service.app:create_real_app run` for the
+real-data application. The preview below remains an explicit synthetic test tool.
 
 ## Run with the existing Module 4 interface
 
@@ -20,14 +23,14 @@ This entrypoint injects an optimizer-backed **synthetic** preview into the exist
 
 | File | Role |
 | --- | --- |
-| `portfolio_optimizer/contracts.py` | Proposed shared analysis/selection dataclasses |
+| `portfolio_optimizer/contracts.py` | Merged shared analysis/selection dataclasses |
 | `portfolio_optimizer/strategy.py` | Three strategies, enumeration, solver, validation, explanations |
 | `portfolio_optimizer/demo_data.py` | Synthetic inputs using the repo's 16-ticker pool |
 | `portfolio_optimizer/preview.py` | Temporary bridge to Member 4's result mapping |
 | `tests/test_optimizer.py` | Objective, constraints, failure and determinism tests |
 | `tests/test_optimizer_preview.py` | Existing-interface integration, rounding and caching tests |
 
-`preview.py` contains minimal calculation scaffolding to exercise the UI. It is **not the final Member 3 service**. Replace it once `build_result` is available. The optimizer itself imports no Flask code and needs no investment amount.
+`preview.py` contains calculation scaffolding retained for synthetic preview tests. The real application uses `PortfolioService` in `portfolio_service/service.py`; the preview is not its runtime entrypoint. The optimizer itself imports no Flask code and needs no investment amount.
 
 ## Member 1 → Member 2 contract
 
@@ -48,7 +51,7 @@ All arrays and metadata must follow `tickers` order. Historical returns are firs
 
 Profiles match Module 4 exactly: **Conservative**, **Balanced**, **Growth** (case sensitive).
 
-The repo now lists 16 stocks: AAPL, MSFT, NVDA, GOOGL, JPM, BAC, WFC, GS, DE, ADM, TSN, BG, JNJ, PFE, MRK, ABBV. The optimizer accepts any validated pool of at least four stocks. **Team groupings are not provider sectors.** The synthetic fixture uses the requested project groups Tech, Finance, Agriculture, and Health. These are project categories, not verified provider sector classifications; real sector labels must come from Member 1. Tests verify the exact 16-stock group mapping, accept exactly three groups, and reject only two.
+The repo now lists 16 stocks: AAPL, MSFT, NVDA, GOOGL, JPM, BAC, WFC, GS, DE, ADM, TSN, BG, JNJ, PFE, MRK, ABBV. The optimizer accepts any validated pool of at least four stocks. **Team groupings are not provider sectors.** The synthetic fixture uses the requested project groups Tech, Finance, Agriculture, and Health. These are project categories, not verified provider sector classifications; the integrated real-data path gets verified provider sector labels from Member 1’s dataset. Tests verify the exact 16-stock group mapping, accept exactly three groups, and reject only two.
 
 ## Optimization
 
@@ -66,25 +69,33 @@ Require solver success, independently validate finite weights, bounds and sum to
 
 ```python
 selection = suggest_portfolio(analysis, profile)
-result = evaluate_portfolio(selection, analysis, amount)  # Member 3 responsibility
+# The real app supplies the analysis to PortfolioService, which calls
+# suggest_portfolio internally and evaluates its selection.
+from portfolio_service.app import create_real_app
+app = create_real_app()
+result = app.extensions["portfolio_service"].build_result(amount, profile)
 ```
 
 Use `selection.tickers` to locate the selected stocks in the full analysis. Do not zip selected weights against the entire pool. Use full-precision weights for performance and comparisons. Cache selections by profile for a fixed dataset; discard the cache when the dataset changes.
 
-Member 4 consumes `build_result(Decimal, profile) -> dict`, documented in `web-service-contract.md`. The preview demonstrates that mapping and an app-local three-profile cache. It distributes dollar cents and percentage basis points with largest remainder, breaking ties by ticker. `holding.weight` is the presentation fraction, while `holding.raw_weight` retains the numerical allocation. Financial calculations use raw weights. Tiny floating-point sum residuals are normalized only for distributing display units. Member 3 should preserve this separation so the template displays 100.00% without changing calculation inputs.
+Member 4 consumes `build_result(Decimal, profile) -> dict`, documented in `web-service-contract.md`. The preview demonstrates that mapping and an app-local three-profile cache. It distributes dollar cents and percentage basis points with largest remainder, breaking ties by ticker. `holding.weight` is the presentation fraction, while `holding.raw_weight` retains the numerical allocation. Financial calculations use raw weights. Tiny floating-point sum residuals are normalized only for distributing display units. The integrated service preserves this separation so the template displays 100.00% without changing calculation inputs.
 
-When the real service and verified dataset are ready, use:
+The real service and verified dataset are connected. Use:
 
 ```python
-from portfolio_web import create_app
-from your_service import build_result  # replace with the actual Member 3 module
-app = create_app({"DEMO_MODE": False, "RESULT_BUILDER": build_result})
+from portfolio_service.app import create_real_app
+app = create_real_app()
 ```
 
-Do not disable the banner while using synthetic inputs. The preview translates optimizer failure to `ServiceUnavailable` (503); input errors remain `ValueError` (400). The final service should make the equivalent translation.
+This factory loads the frozen dataset through `load_real_dataset`, injects
+`PortfolioService` as `RESULT_BUILDER`, and disables the synthetic-data banner.
+
+Do not disable the banner while using synthetic inputs. The preview translates optimizer failure to `ServiceUnavailable` (503); input errors remain `ValueError` (400). The integrated service makes the equivalent translation.
 
 ## Verification
 
 Run `python -m pytest -q` from the repository root. Existing Module 4 tests remain unchanged. New tests cover known Conservative/Growth/Balanced optima, comparison with exact Growth alternatives, sector and weight constraints, invalid covariance/data, solver failures, tie ordering, all profile submissions through Module 4, cent/percentage totals, full-precision arithmetic and cache reuse.
 
-The final dataset acceptance and full production-service integration remain pending. Runtime calls require no network. Dependency installation requires a package source.
+The dataset, optimizer, service and web interface are integrated and verified on
+merged main `97e27d8`: 316 Python tests and 8 Node animation tests pass. See
+[final verification](interface-verification.md) for real-data acceptance evidence. Runtime calls require no network. Dependency installation requires a package source.
