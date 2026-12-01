@@ -232,8 +232,8 @@ The PDF is generated; make text edits in the Markdown source.
 AI-use disclosure: Codex assisted Barkath Mirza (Member 4) with the Flask interface, fixture,
 route/rendering tests, CI/setup documentation, design refinements, PR review, and
 integration verification. Claude Code assisted Connor Corona (Member 1) with the
-stock analytics module, data validation/retrieval, requirements/design documentation, unit and 
-integration testing. Members 1–2 should confirm and add their own AI usage
+stock analytics module, data validation/retrieval, requirements/design documentation, unit and
+integration testing. Members 2–3 should confirm and add their own AI usage
 before submission. Tests are evidence of behavior, not a claim of independent
 human authorship. No runtime AI calls are used.
 
