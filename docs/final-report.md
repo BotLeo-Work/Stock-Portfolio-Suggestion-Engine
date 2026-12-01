@@ -122,7 +122,7 @@ The interface provides readable results, keyboard focus support and reduced-moti
 
 ## 12. AI-assisted development
 
-Codex was used to assist with the math for the portfolio optimizer alongside unit testing. Codex assisted Member 4 with the Flask interface, test and setup documentation, design refinements, code review and integration verification. The team reviewed and tested the outputs using the evidence described above. **[Members 1–3: confirm and add the tools used, their contributions and how their outputs were checked.]** The application does not call an AI API at runtime to choose stocks or generate its strategy.
+Codex was used to assist with the math for the portfolio optimizer alongside unit testing. Codex assisted Member 4 with the Flask interface, test and setup documentation, design refinements, code review and integration verification. Claude Code assisted Connor Corona (Member 1) with the stock analytics module, data validation/retrieval, requirements/design documentation, unit and integration testing.The team reviewed and tested the outputs using the evidence described above. **[Members 1–3: confirm and add the tools used, their contributions and how their outputs were checked.]** The application does not call an AI API at runtime to choose stocks or generate its strategy.
 
 ## 13. Final reflection
 
@@ -131,6 +131,9 @@ Separating data validation, optimization, calculations and the interface made in
 Barkath Mirza (Member 4): My work on the interface taught me that a clear design must also explain what the figures mean. Integrating the real data helped me see why the company, provider sector and historical period need to be displayed accurately, and why an attractive return must be accompanied by its limitations. Checking the three profiles, invalid inputs and allocation totals showed me the value of testing the complete user journey as well as individual calculations. I also learned to consider keyboard access, reduced motion and smaller screens while refining the interface. If I continued the project, I would test the explanations with beginners and examine results on unseen data.
 
 Andy Ngo (Member 2) What I would have done differently was to push my work sooner so that the team could have integrated their work quicker. 
+
+Connor Corona (Member 1): My work on data retrieval and validation showed me that ensuring well-defined and reliably maintained data is essential to staying on the right track as the team works on their respective tasks. Seeing the requirements of the data my module would provide based on the needs of others helped me better understand the importance of 
+proper and thorough documentation as well as colloboration for design choices. The tasks on this application also stressed the significance of well-planned test cases. Each step of the data-validation development showed why it is important to test every step of the way or risk wasting valuable time/effort. It also helps catch design issues earlier. 
 
 **[Members 1–3: add your own lessons learned and collaboration experiences before submission.]**
 
@@ -141,5 +144,5 @@ Andy Ngo (Member 2) What I would have done differently was to push my work soone
 - `docs/module-2.md` — optimizer objectives, constraints and design details.
 - `docs/interface-verification.md` and `docs/final-test-results.json` — integrated acceptance and test evidence.
 - `data/provenance.json` — source, dates and dataset fingerprints.
-- https://www.loom.com/share/6b7ec99a51bd43f58c727d0cd3505121
-video demo 
+- https://www.loom.com/share/6b7ec99a51bd43f58c727d0cd3505121 — video demo 
+- `CMPE 165 FInal Project Presentation - Portfolio Lab.pptx` — presentation slides
