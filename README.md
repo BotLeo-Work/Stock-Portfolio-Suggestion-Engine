@@ -226,7 +226,8 @@ python scripts/render_report.py
 Commit both the edited Markdown and regenerated PDF when using the local command.
 The PDF is generated; make text edits in the Markdown source.
 
-AI-use disclosure: Codex assisted with the Member 4 Flask interface, fixture,
+AI-use disclosure: Codex was used to assist with the math for the portfolio optimizer alongside unit testing. 
+Codex assisted with the Member 4 Flask interface, fixture,
 route/rendering tests, CI/setup documentation, design refinements, PR review, and
 integration verification. Members 1–3 should confirm and add their own AI usage
 before submission. Tests are evidence of behavior, not a claim of independent
