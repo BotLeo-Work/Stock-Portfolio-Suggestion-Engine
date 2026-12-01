@@ -40,6 +40,9 @@ The original UI fixture is still available explicitly with
 uses `portfolio_service.app:create_synthetic_app`. Both use synthetic data and
 keep their preview banner. Use `create_real_app` for the project demonstration.
 
+## Demo
+- https://www.loom.com/share/6b7ec99a51bd43f58c727d0cd3505121
+
 ## Animated home
 
 The home section uses locally served Three.js r180 for a four-piece allocation
