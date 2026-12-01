@@ -1,8 +1,8 @@
 # Stock Portfolio Suggestion Engine: Final Project Report
 
-**Team:** [Add team members’ names and roles]  
-**Course:** [Add course and section]  
-**Date:** [Add submission date]  
+**Team:** Barkath Mirza (Module 4), Andy Ngo (module 2), Aarav Baphna (Module 3), and Connor Corona (Module 1)
+**Course:** CMPE 165: Software Engineering Process Management 
+**Date:** December 1, 2026  
 **Status:** Draft for team review; confirm the AI-use disclosure and reflection before submission.
 
 ## 1. Problem and target users
@@ -122,7 +122,7 @@ The interface provides readable results, keyboard focus support and reduced-moti
 
 ## 12. AI-assisted development
 
-Codex assisted Member 4 with the Flask interface, test and setup documentation, design refinements, code review and integration verification. The team reviewed and tested the outputs using the evidence described above. **[Members 1–3: confirm and add the tools used, their contributions and how their outputs were checked.]** The application does not call an AI API at runtime to choose stocks or generate its strategy.
+Codex was used to assist with the math for the portfolio optimizer alongside unit testing. Codex assisted Member 4 with the Flask interface, test and setup documentation, design refinements, code review and integration verification. The team reviewed and tested the outputs using the evidence described above. **[Members 1–3: confirm and add the tools used, their contributions and how their outputs were checked.]** The application does not call an AI API at runtime to choose stocks or generate its strategy.
 
 ## 13. Final reflection
 
