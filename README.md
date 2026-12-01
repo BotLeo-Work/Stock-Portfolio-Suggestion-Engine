@@ -206,7 +206,7 @@ The team must supply these remaining items before submitting the repository URL:
 
 | Item | Status |
 |---|---|
-| Team-member names and roles | Barkath Mirza — Member 4, interface and integration verification; members 1–3 to add their details |
+| Team-member names and roles | Barkath Mirza(Moduler 4), Andy Ngo (Module 2), Aarav Baphna (Module 3), and Connor Corona (Module 1) |
 | Final report | [Draft report (PDF)](docs/final-report.pdf) · [Editable source](docs/final-report.md); team review and details required |
 | Presentation (at most 6 slides / 5 minutes) | Shared deliverable; upload and link here |
 | Loom demonstration (at most 1 minute) | https://www.loom.com/share/6b7ec99a51bd43f58c727d0cd3505121 |
