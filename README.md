@@ -24,7 +24,8 @@ python -m pip install -r requirements-dev.txt
 python -m flask --app portfolio_service.app:create_real_app run --port 5000
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Enter an amount, select a
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Select **Build your portfolio**
+on the animated home section, or scroll to the builder. Enter an amount, select a
 profile, and click **Explore portfolio**. Stop the server with Ctrl+C. If port
 5000 is occupied, use `--port 5050` and open that port instead.
 
@@ -39,6 +40,32 @@ The original UI fixture is still available explicitly with
 uses `portfolio_service.app:create_synthetic_app`. Both use synthetic data and
 keep their preview banner. Use `create_real_app` for the project demonstration.
 
+## Animated home
+
+The home section uses locally served Three.js r180 for a four-piece allocation
+sculpture whose pieces assemble as you scroll down and separate as you scroll
+back up, with gentle fine-pointer tilt. Glass segments carry sector labels and
+float gently while the hero is visible. The pause/resume control stops the idle
+floating; scroll assembly remains available. One continuous background blends
+from deep navy at the top of the page to slate at the bottom, flowing behind
+both the hero and portfolio workspace without restarting between sections.
+No Node build step or internet connection is needed at runtime. Reduced motion
+uses the static SVG; the same illustration remains if JavaScript/WebGL cannot
+load. All navigation and portfolio forms work without JavaScript. Submitted
+results and errors open at the builder via #results; the hero stays above them
+and the Home link scrolls back up without discarding the results.
+Third-party source, hashes and MIT license are in the vendored Three.js directory.
+
+For the four scroll-mapping checks, optionally run
+`node --test tests/test_home_motion.mjs` with Node.js 20 or newer. Node is not
+required to run the Flask app.
+
+Workspace components reveal over 900 ms as they enter view and hide again when they leave,
+repeating in either scroll direction. Reduced motion keeps content visible;
+keyboard focus also keeps the active component visible. Content remains readable
+with JavaScript disabled. Run the four workspace behavior checks with
+`node --test tests/test_workspace_motion.cjs`.
+
 ## Features and strategy
 
 - Accepts a positive USD amount, up to $1 trillion and two decimal places, and
@@ -49,8 +76,10 @@ keep their preview banner. Use `create_real_app` for the project demonstration.
   allocation, selection explanations, portfolio return, and estimated final value.
 - Compares the same four stocks at 25% each using return and final value.
 - Shows the loss and remaining original investment if every holding falls 10%.
-- Uses a navy/off-white interface, blue controls, gold accents, and signed
-  green/red market returns. It works with server-rendered forms without JavaScript.
+- Uses deep navy backgrounds, lighter navy panels, off-white text, sky-blue
+  actions and restrained gold. Emerald/coral indicate market gains/losses.
+- Presents all four selected stocks together in the allocation table.
+
 
 The optimizer enumerates eligible four-stock groups and uses SciPy SLSQP for
 weights. Conservative minimizes annualized variance; Balanced maximizes historical
@@ -128,6 +157,9 @@ no failures or skips** in the 2026-11-30 local run, together with the tested
 revision, environment, acceptance criteria, numerical results, and real-data
 browser checks. [Module 1 calculation checks](docs/module-1-verification.md) and
 [optimizer verification](docs/module-2-verification.md) provide earlier evidence.
+The home/table follow-up passes **316 Python tests with no skips**, plus four
+Node scroll-mapping tests; the linked JSON
+retains its original 313-test revision for traceability.
 GitHub Actions runs pytest on Python 3.12 for pushes and pull requests. A local run
 is not evidence that a new, unpushed CI revision has run remotely.
 

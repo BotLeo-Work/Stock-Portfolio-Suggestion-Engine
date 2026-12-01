@@ -1,0 +1,30 @@
+<section class="home-hero" id="home" aria-labelledby="home-title">
+  <div class="home-copy">
+    <p class="eyebrow">PORTFOLIO LAB / LEARN BY EXPLORING</p>
+    <h1 id="home-title">Four stocks.<br>One portfolio.<br><em>Find the balance.</em></h1>
+    <p class="home-description">Explore how risk, return, and diversification shape an investment. Start with an amount. Understand where it goes.</p>
+    <div class="home-actions"><a class="home-primary" href="#workspace">Build your portfolio</a><a class="home-secondary" href="#how-it-works">How it works</a></div>
+    <p class="home-disclaimer">An educational tool. Historical performance is not a prediction.</p>
+  </div>
+  <figure class="home-art">
+    <div class="sculpture-stage" aria-hidden="true">
+      <svg class="sculpture-fallback" viewBox="0 0 500 500" focusable="false">
+        <ellipse class="sculpture-orbit" cx="250" cy="290" rx="222" ry="130"/>
+        <g transform="translate(250 245) scale(1 .72) rotate(-25)">
+          <path class="piece-one" d="M12 -185 A185 185 0 0 1 185 -12 L78 -12 A79 79 0 0 0 12 -78Z"/>
+          <path class="piece-two" d="M185 12 A185 185 0 0 1 12 185 L12 78 A79 79 0 0 0 78 12Z"/>
+          <path class="piece-three" d="M-12 185 A185 185 0 0 1 -185 12 L-78 12 A79 79 0 0 0 -12 78Z"/>
+          <path class="piece-four" d="M-185 -12 A185 185 0 0 1 -12 -185 L-12 -78 A79 79 0 0 0 -78 -12Z"/>
+        </g>
+      </svg>
+      <span class="sculpture-label sector-technology">Technology</span>
+      <span class="sculpture-label sector-banking">Banking</span>
+      <span class="sculpture-label sector-agriculture">Agriculture</span>
+      <span class="sculpture-label sector-pharma">Pharmaceuticals</span>
+    </div>
+    <button class="sculpture-motion" type="button" aria-pressed="false" hidden>Pause floating motion</button>
+    <figcaption><span class="art-caption-title">DIFFERENT PARTS. A SHARED PURPOSE.</span>Technology, banking, agriculture and pharmaceuticals.<br>Illustration of diversification—not a suggested allocation.</figcaption>
+  </figure>
+  <a class="home-scroll" href="#workspace">Scroll to explore <span aria-hidden="true">↓</span></a>
+</section>
+<script type="module" src="{{ url_for('static', filename='home.js') }}"></script>

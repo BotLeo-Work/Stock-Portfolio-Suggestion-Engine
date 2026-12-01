@@ -102,3 +102,76 @@ content. See README. This verification does not claim those deliverables are don
 The 2026-11-27 stage passed 30 UI/fixture tests; later palette changes included
 navy, blue and gold. That was synthetic-data evidence. The real-data checks above
 supersede its integration-pending status while preserving that historical context.
+
+## Animated home follow-up
+
+Branch codex/animated-home, based on merged main. The current follow-up passes
+**315 tests, 0 skipped** in 22.29s; the 313-test run above remains historical.
+New tests verify the GET home, local asset URLs, anchor destinations, SVG, and
+absence of the home animation on successful/error POST responses. Node syntax
+check and VM checks for reduced-motion/import-failure passed. Actual 3D rendering,
+Home/Portfolio navigation, mobile/tablet reflow and real-data Balanced submission
+were checked in CUA with no console errors. See design/DESIGN.md for limitations.
+The prior machine-readable result file describes its original revision, not this
+new follow-up; it has deliberately not been relabelled as a new run.
+
+### Scroll-controlled assembly refinement
+
+Assembly now maps only to scroll position, not a timer. Four Node tests pass via
+`node --test tests/test_home_motion.mjs`. CUA confirmed down/up reversal on
+desktop, two-tone backgrounds, and phone page width matching 375px. Reduced
+motion still skips the WebGL path. Node is an optional test tool, not a new app
+runtime dependency.
+
+### Dark workspace and carousel
+
+The workspace now uses navy surface steps and off-white text with 16 documented
+WCAG AA contrast checks. Real-data Balanced browser checks covered next/end
+boundaries, opt-in playback state, keyboard Home/End, and a corrected 375px layout
+(no page overflow). Added a rendering check for four carousel slides, controls,
+static script and table fallback. No financial algorithms changed.
+
+Final carousel run: **316 passed, 0 skipped, in 20.63 seconds**; four Node
+scroll-mapping tests also pass. JavaScript syntax checks and git diff --check pass.
+
+## Hero retention and table restoration
+
+User requested removal of the carousel. It has been removed from markup,
+JavaScript and styles; four stocks are displayed together in the original table.
+The hero now renders on GET and POST, including validation errors. Submissions
+still open at #results, but scrolling up or using Home reaches the hero on the
+same document and preserves the submitted results. Dark palette and section
+scroll reveals remain. Earlier carousel verification is historical.
+
+## Reversible workspace reveals
+
+Replaced the one-time effect with viewport visibility tracking for individual
+workspace components, including sections within the results panel. Components
+fade and reveal as they enter, hide when they leave, and repeat in either scroll
+direction. Keyboard focus keeps the active component visible; reduced motion
+keeps all content visible. Without JavaScript or IntersectionObserver, content
+retains its default visible state.
+
+Browser verification on the real app confirmed the reading guide changed from
+opacity 0 offscreen to 1 on entry, back to 0 after returning Home, and back to 1
+on a second entry. Eight Node tests pass: four hero scroll-mapping checks and
+four workspace checks covering repeated entry/exit, live reduced-motion changes,
+keyboard focus, and missing observer support.
+
+Regression run: **316 Python tests passed in 20.58 seconds**, with no skips.
+JavaScript syntax validation and `git diff --check` also passed.
+
+## Glass sculpture and slower reveals
+
+Reveal duration increased from 400 to 900 ms. The hero uses transmissive physical
+glass with locally generated studio reflections, subtle idle floating, and
+projected labels for technology, banking, agriculture and pharmaceuticals.
+The caption identifies the diagram as illustrative. Pause/resume controls idle
+motion independently of scroll assembly; rendering stops offscreen and in hidden
+tabs. Reduced motion retains the labelled static SVG.
+
+Desktop browser checks confirmed WebGL rendering, changing label positions during
+floating, and identical positions across observations while paused. At 375px all
+four labels stayed inside the viewport and document width remained 375px. Computed
+reveal duration was 0.9s. Three home rendering tests and eight Node animation tests
+passed; syntax and whitespace checks passed.
