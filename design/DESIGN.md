@@ -107,3 +107,76 @@ is used on navy; a darker gold is used for small text on off-white. No metallic
 gradients, subscription badges, or invented premium-product claims. Blue stays
 the interactive accent; financial gains/losses keep their semantic colours.
 This is a scoped token refinement using the existing design brief and diagrams.
+
+## Animated home — implementation and review
+
+User-approved direction: a full-screen navy introduction with a four-part 3D
+allocation ring; blue/slate surfaces and a fine gold orbit. Copy/CTA on the left,
+sculpture on the right; mobile stacks them. Anchor type: product diagram.
+The meaning is diversification, not rising prices or forecast performance.
+One finite 750ms assembly, limited pointer tilt, scroll-linked orientation;
+no continuous idle spin, custom cursor, scroll interception or background effects.
+Existing builder stays below; POST results/errors omit the hero. Static SVG is
+visible until the first good WebGL frame, and remains for failed imports/reduced
+motion. The landing portion is R2/I2; builder remains the existing R1/I2.
+
+Review: 315 pytest tests pass (22.29s). Node syntax check passed. VM checks passed
+for reduced motion avoiding import and failed import retaining the SVG. CUA
+verified the actual 3D-ready canvas, navigation, return Home, and a Balanced
+real-data result. Inspected 1280px desktop, 768px tablet, 375px phone screenshots;
+phone/tablet page widths matched viewports. Browser error log was empty.
+Mechanical template lint A. Self-assessment B: clear connection to allocation,
+readable CTA, restrained materials; no independently measured frame-rate claim.
+Hardware WebGL context loss, OS-level reduced motion, and browser JavaScript-off
+were not manually toggled. Static fallback and native links are server-rendered;
+module failure/reduced-motion unit checks supplement that inspection.
+CUA was used instead of the skill's separate screenshot/crit-board scripts.
+
+## Two-tone and reversible scroll refinement
+
+Supersedes the timed-assembly description above: four pieces start separated,
+close according to scroll position and reopen on upward scroll. There is no
+elapsed-time assembly. The start threshold accounts for the sculpture being
+below the copy on phones. Pointer tilt does not alter piece spacing.
+Navy and slate form two broad home fields, diagonal on desktop and stacked on
+mobile; the builder shell is charcoal. All colours remain tokens.
+Browser screenshots confirmed separated/assembled/separated states on desktop,
+and assembled mobile state at 375px without horizontal overflow; console errors
+were empty. Four Node tests cover monotonicity, reversibility, mobile threshold
+and clamping. The existing reduced-motion static fallback remains in place.
+
+## Dark workspace and carousel refinement
+
+Deep navy #0A192F, raised navy #112240, off-white #F8FAFC text, sky-blue actions,
+restrained gold details. This replaces pale panels; 60/30/10 is a qualitative
+hierarchy, not a measured pixel ratio. Depth comes from surface steps rather than
+heavy panel borders. Sixteen recorded text/control pairs pass WCAG AA; APCA
+advisories for small accent text remain distinct from WCAG contrast results.
+
+The selected-stock carousel shows ticker, name, provider sector, historical return,
+weight and dollars for each holding. The full table stays directly below. Cards
+scroll/snap with keyboard arrows/Home/End and native touch. Previous/Next and
+opt-in playback enhance the baseline; playback stops on hover, focus entering,
+manual input, hidden tab or off-screen carousel, and reduced motion disables it.
+No new financial calculations, third-party animation dependencies or fake stocks.
+
+Inputs/results/comparison/education regions receive one short visible-to-visible
+entrance as they enter view; reduced motion removes transforms. Content is never
+hidden pending JavaScript. Scroll reveal code runs on POST pages as well as GET.
+
+CUA verified real Balanced results, Next/Previous boundaries, optional playback
+pressed state, keyboard Home and End (settled status stock 4/4, Next disabled),
+and 375px card view. A mobile intrinsic-width overflow was found and fixed using
+min-width:0 on output grid children; recheck found page width=viewport width=375.
+Browser console errors were empty. Full screen-reader/OS preference testing was
+not performed. No claimed compliance certification. Mechanical checks supplement
+the actual browser inspection; existing static fallback/table behavior remains.
+
+## Hero retention and table restoration
+
+User requested removal of the carousel. It has been removed from markup,
+JavaScript and styles; four stocks are displayed together in the original table.
+The hero now renders on GET and POST, including validation errors. Submissions
+still open at #results, but scrolling up or using Home reaches the hero on the
+same document and preserves the submitted results. Dark palette and section
+scroll reveals remain. Earlier carousel verification is historical.

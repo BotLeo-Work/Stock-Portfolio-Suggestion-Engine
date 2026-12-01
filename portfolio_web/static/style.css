@@ -1,8 +1,8 @@
 @import url("build/tokens.css");
 
 * { box-sizing: border-box; }
-:root { color-scheme: light; }
-body { margin: 0; background: var(--color-base); color: var(--color-on-base); font: var(--ui-body)/var(--ui-lh) var(--ui-font); }
+:root { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(to bottom, var(--color-home-base), var(--color-home-field)); color: var(--color-on-base); font: var(--ui-body)/var(--ui-lh) var(--ui-font); }
 a { color: var(--color-brand); text-underline-offset: var(--ui-tiny-space); }
 p { color: var(--color-muted); margin: var(--ui-xs) 0 var(--ui-md); }
 h1, h2 { line-height: var(--ui-tight); letter-spacing: var(--ui-tracking); margin: 0; }
@@ -35,7 +35,7 @@ select { appearance: none; padding-right: var(--ui-xl); }
 summary { cursor: pointer; color: var(--color-brand); padding: var(--ui-xs) 0; min-height: var(--ui-xl); }
 .profile-guide p { font-size: var(--ui-label); }
 .profile-guide strong { color: var(--color-ink); display: block; }
-button { width: 100%; min-height: var(--ui-control); border: 0; border-radius: var(--ui-control-radius); background: var(--color-brand); color: var(--color-white); padding: var(--ui-sm); font: inherit; font-weight: 650; cursor: pointer; }
+button { width: 100%; min-height: var(--ui-control); border: 0; border-radius: var(--ui-control-radius); background: var(--color-brand); color: var(--color-on-action); padding: var(--ui-sm); font: inherit; font-weight: 650; cursor: pointer; }
 button:hover { background: var(--color-hover); }
 .output { display: grid; gap: var(--ui-lg); min-width: 0; scroll-margin-top: var(--ui-lg); }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-md); }
@@ -126,3 +126,76 @@ footer strong { color: var(--color-on-base); }
 .market-gain { color: var(--color-gain); }
 .market-loss { color: var(--color-loss); }
 .market-flat { color: var(--color-ink); }
+
+/* Home: one deliberately composed scene, followed by the working application. */
+html { scroll-behavior: smooth; }
+.home-nav { display: flex; gap: var(--ui-lg); font-size: var(--ui-label); }
+.home-nav a { color: var(--color-on-base-muted); text-decoration: none; padding: var(--ui-xs); }
+.home-nav a:hover { color: var(--color-gold); }
+.home-hero { min-height: var(--ui-hero-height); display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--ui-lg); position: relative; padding: var(--ui-xl) 0 var(--ui-xxl); margin-bottom: var(--ui-xxl); border-bottom: var(--ui-stroke) solid var(--color-shell-line); }
+.home-copy { max-width: var(--ui-hero-copy); }
+.home-copy .eyebrow { color: var(--color-gold); }
+.home-copy h1 { font-size: var(--ui-hero-title); line-height: var(--ui-hero-leading); font-weight: 650; letter-spacing: var(--ui-tracking); }
+.home-copy em { font-style: normal; color: var(--color-shell-accent); }
+.home-description { font-size: var(--ui-lead); color: var(--color-on-base-muted); margin: var(--ui-lg) 0; max-width: var(--ui-hero-copy); }
+.home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ui-lg); }
+.home-primary { display: inline-flex; align-items: center; min-height: var(--ui-control); padding: var(--ui-sm) var(--ui-lg); border-radius: var(--ui-control-radius); color: var(--color-on-action); background: var(--color-brand); text-decoration: none; font-weight: 650; }
+.home-primary:hover { background: var(--color-hover); }
+.home-secondary { color: var(--color-on-base); font-size: var(--ui-label); }
+.home-disclaimer { font-size: var(--ui-small); color: var(--color-on-base-muted); margin-top: var(--ui-lg); }
+.home-art { margin: 0; min-width: 0; }
+.sculpture-stage { width: 100%; height: var(--ui-hero-art); position: relative; }
+.sculpture-stage canvas, .sculpture-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sculpture-stage canvas { opacity: 0; pointer-events: none; }
+.sculpture-stage.is-ready canvas { opacity: 1; }
+.sculpture-stage.is-ready .sculpture-fallback { visibility: hidden; }
+.sculpture-label { position: absolute; z-index: 1; transform: translate(-50%, -50%); padding: var(--ui-xs) var(--ui-sm); border: var(--ui-stroke) solid var(--color-shell-line); border-radius: var(--ui-control-radius); background: var(--color-base); color: var(--color-on-base); font-size: var(--ui-small); white-space: nowrap; pointer-events: none; }
+.sector-technology { left: 78%; top: 25%; }
+.sector-banking { left: 25%; top: 22%; }
+.sector-agriculture { left: 22%; top: 75%; }
+.sector-pharma { left: 73%; top: 78%; }
+.sculpture-motion { display: block; width: fit-content; margin: 0 auto var(--ui-sm); padding: var(--ui-xs) var(--ui-sm); min-height: var(--ui-control); color: var(--color-on-base-muted); background: transparent; border: var(--ui-stroke) solid var(--color-shell-line); font-size: var(--ui-small); }
+.sculpture-motion[hidden] { display: none; }
+.sculpture-motion:hover { background: var(--color-paper); color: var(--color-ink); }
+.piece-one { fill: var(--color-chart1); }
+.piece-two { fill: var(--color-chart2); }
+.piece-three { fill: var(--color-chart3); }
+.piece-four { fill: var(--color-chart4); }
+.sculpture-orbit { fill: none; stroke: var(--color-gold); stroke-width: var(--ui-stroke); }
+.home-art figcaption { text-align: center; font-size: var(--ui-small); color: var(--color-on-base-muted); }
+.art-caption-title { display: block; color: var(--color-gold); font-size: var(--ui-small); letter-spacing: var(--ui-caps); margin-bottom: var(--ui-xs); }
+.home-scroll { position: absolute; bottom: var(--ui-sm); left: 0; display: flex; align-items: center; gap: var(--ui-md); color: var(--color-on-base-muted); text-decoration: none; font-size: var(--ui-small); }
+.home-scroll span { color: var(--color-gold); font-size: var(--ui-lead); }
+.workspace.workspace-enter { animation: workspace-arrive var(--ui-reveal-duration) both; }
+@keyframes workspace-arrive { from { opacity: .6; transform: translateY(var(--ui-hero-shift)); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .home-hero { grid-template-columns: 1fr; gap: var(--ui-md); padding-top: var(--ui-lg); }
+  .home-copy h1 { font-size: var(--ui-hero-title); }
+  .home-art { max-width: 100%; }
+  .home-scroll { position: static; padding-top: var(--ui-md); }
+  .home-description { font-size: var(--ui-body); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .workspace.workspace-enter { animation: none; }
+}
+
+/* One page-wide blend flows behind both sections without restarting. */
+.home-hero { border-bottom: 0; }
+.topbar { background: transparent; }
+
+/* Workspace: depth through navy surface steps, accents reserved for meaning. */
+.card { border-color: transparent; }
+.inputs { border-top: var(--ui-stroke) solid var(--color-shell-line); }
+input, select { background: var(--color-base); }
+/* JS adds scroll-region only after installing the visibility observer. */
+.scroll-region {
+  opacity: 0;
+  clip-path: inset(0 0 8% 0);
+  transition: opacity var(--ui-reveal-duration), clip-path var(--ui-reveal-duration);
+}
+.scroll-region.is-revealed, .scroll-region:focus-within { opacity: 1; clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-region { opacity: 1; clip-path: none; transition: none; }
+}
+.output > *, .result-pair > * { min-width: 0; }
