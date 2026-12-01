@@ -130,6 +130,8 @@ Separating data validation, optimization, calculations and the interface made in
 
 Barkath Mirza (Member 4): My work on the interface taught me that a clear design must also explain what the figures mean. Integrating the real data helped me see why the company, provider sector and historical period need to be displayed accurately, and why an attractive return must be accompanied by its limitations. Checking the three profiles, invalid inputs and allocation totals showed me the value of testing the complete user journey as well as individual calculations. I also learned to consider keyboard access, reduced motion and smaller screens while refining the interface. If I continued the project, I would test the explanations with beginners and examine results on unseen data.
 
+Andy Ngo (Member 2) What I would have done differently was to push my work sooner so that the team could have integrated their work quicker. 
+
 **[Members 1–3: add your own lessons learned and collaboration experiences before submission.]**
 
 ## Supporting project records
@@ -139,3 +141,5 @@ Barkath Mirza (Member 4): My work on the interface taught me that a clear design
 - `docs/module-2.md` — optimizer objectives, constraints and design details.
 - `docs/interface-verification.md` and `docs/final-test-results.json` — integrated acceptance and test evidence.
 - `data/provenance.json` — source, dates and dataset fingerprints.
+- https://www.loom.com/share/6b7ec99a51bd43f58c727d0cd3505121
+video demo 
