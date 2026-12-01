@@ -12,16 +12,20 @@ No other module's files are changed.
 ## Run
 
 ```powershell
-.\.venv\Scripts\python.exe -m flask --app portfolio_service.app:create_synthetic_app run
+.\.venv\Scripts\python.exe -m flask --app portfolio_service.app:create_real_app run
 ```
 
-This runs the full pipeline (service → Member 2 optimizer → Member 4 interface) on
-Member 2's synthetic 16-stock fixture. The demo banner stays on because the data is
-invented. Tests: `python -m pytest -q`.
+This runs the integrated frozen dataset → analytics → optimizer → service → web
+pipeline, with no synthetic-data banner. macOS/Linux can use
+`python -m flask --app portfolio_service.app:create_real_app run` after activating
+the virtual environment. `create_synthetic_app` remains available explicitly for
+the synthetic 16-stock fixture and keeps its demo banner. Tests: `python -m pytest -q`.
 
 ## Member 1 → Member 3 contract
 
-Member 1 supplies a zero-argument loader that returns a `MarketDataset`:
+`load_real_dataset()` in `portfolio_service/app.py` already adapts Member 1's
+`load_analysis()` into `MarketDataset`, including dates and provenance. Custom
+loaders follow this zero-argument contract:
 
 ```python
 from portfolio_service import MarketDataset
@@ -96,7 +100,7 @@ are logged by the service and never reach the page.
 
 ## Verification
 
-`python -m pytest -q`: **215 passed** (77 existing + 138 new), Python 3.12.10, on
+Historical Module 3-only run: `python -m pytest -q`: **215 passed** (77 existing + 138 new), Python 3.12.10, on
 synthetic data only. Covered: exact cent and 100.00% totals across amounts from
 $0.01 to $1 trillion and awkward weights, rounding ties, half-up rounding, known
 return, volatility, and decline values, full-precision weights, lookup by ticker
@@ -104,5 +108,8 @@ on an unsorted pool, input validation (including that bad input never triggers
 data loading), caching and cache invalidation, concurrency, every failure path,
 and Flask integration in demo and real modes.
 
-Pending: run against Member 1's real dataset. `portfolio_optimizer/preview.py`
-(Member 2's temporary bridge) can be retired once the team agrees.
+The post-merge verification on main `97e27d8` runs against Member 1's real
+dataset and passes all 316 Python tests, plus 8 Node animation tests. See
+[final verification](interface-verification.md) and [test results](final-test-results.json).
+`portfolio_optimizer/preview.py` is retained as a synthetic preview/test utility;
+it is not used by `create_real_app`.

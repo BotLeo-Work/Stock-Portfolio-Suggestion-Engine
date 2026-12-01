@@ -1,5 +1,76 @@
 # Final Member 4 interface and integration verification
 
+## Current post-merge verification — 2026-11-30
+
+Tested merged main **`97e27d8ea3004071177eb7cf5e52ec254757ebaa`** (PR #3)
+on `codex/final-main-verification`. Source, dataset, templates, styles and tests
+match that merge; this follow-up updates documentation only. The
+[machine-readable record](final-test-results.json) contains module counts,
+environment, source/test fingerprint and the preserved earlier 313-test record.
+
+| Check | Current result |
+|---|---|
+| Full Python suite | **316 passed, 0 failures/errors/skips; 21.02 s** |
+| JavaScript animation suite | **8 passed, 0 failures/errors/skips** |
+| Fresh temporary source copy, new venv and declared dev dependencies | **316 passed, no skips; 27.59 s** |
+| Merged-main GitHub Actions | **Success**, exact SHA above, Python 3.12 |
+| JS syntax, token validation and whitespace | Pass; 66 base tokens |
+| Documented color pairs | All 14 meet WCAG AA contrast |
+| Real-data browser journey | All three profiles, invalid input/recovery, comparison/downside, hero navigation and motion |
+| Responsive layout | 375px viewport and page width; table overflow contained inside its scroll region |
+
+Commands:
+
+```bash
+python -m pytest -q -ra --junitxml=/tmp/portfolio-merged-main-results.xml
+node --test tests/test_home_motion.mjs tests/test_workspace_motion.cjs
+node --check portfolio_web/static/home.js
+node --check portfolio_web/static/workspace.js
+```
+
+[GitHub Actions run](https://github.com/BotLeo-Work/Stock-Portfolio-Suggestion-Engine/actions/runs/46559170486)
+was confirmed successful for the merged commit. It runs Python tests; the eight
+Node tests were run locally. The new documentation changes have not been pushed
+or checked by remote CI.
+
+### Current real-data browser evidence
+
+All three profiles were submitted with $1,000 and the frozen dataset
+`sha256:157ccdb982fe`, period 2025-01-02 to 2025-12-31. Results were:
+Conservative **+27.55%, $1,275.51**; Balanced **+54.37%, $1,543.68**;
+Growth **+57.27%, $1,572.70**. Each table showed four stocks with company names,
+provider sectors, returns, weights and dollar allocations. The comparison and
+10% decline sections rendered correctly. Balanced's equal-weight comparison
+showed **+50.44%, $1,504.40**; the $1,000 scenario showed **$100 loss, $900 remaining**.
+
+A negative amount displayed a safe form error. Recovery with $1,234.57/Growth
+showed **$1,941.61**, with **$123.46 loss and $1,111.11 remaining** in the downside
+scenario. The hero remained available after submissions. The glass sculpture
+rendered, its pause control changed state, and the continuous navy-to-slate
+background was on the body with no separate hero background. The reading guide
+was opacity 0 offscreen, 1 on arrival, and 0 again on returning Home. The browser
+reported no console errors or warnings. At 375px the document was also 375px wide;
+the stock table scrolled within its own container.
+
+### Scope and remaining deliverables
+
+The eight acceptance criteria below are covered by the current suite; financial
+checks include independently calculated endpoint returns, cent/weight totals,
+all profiles, invalid inputs, safe data failures and socket-blocked offline use.
+The isolated run installed the declared requirements into a new venv in a temporary
+source copy; it was not a Git clone or a Windows test. The frozen prices were not
+re-downloaded, and provider accuracy was not independently audited. Contrast
+checks cover documented pairs, not a complete screen-reader/accessibility audit.
+Team names, report, slides, Loom link and members 1–3 AI disclosures still need
+the team's content. No functional failures were found in the checks above.
+
+## Historical verification records
+
+Everything below records earlier revisions or intermediate UI states. Historical
+counts, palette descriptions and CI statuses do not describe the current merged
+revision; the current results and JSON above supersede them.
+
+
 Verified **2026-11-30** on `codex/member4-final-verification`, based on PR #2 head
 `15e1898150e6f85cd8fe30ef997f3ce2ddd17e68`. This branch adds corrected setup and
 contract documentation, pandas in the development requirements, and three

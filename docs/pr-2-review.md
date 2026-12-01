@@ -4,6 +4,12 @@ Reviewed 2026-11-30: [PR #2](https://github.com/BotLeo-Work/Stock-Portfolio-Sugg
 head `15e1898150e6f85cd8fe30ef997f3ce2ddd17e68`, against main `8d80e92`.
 Review evidence is local; this file is not a GitHub approval or merge.
 
+**Current status:** the setup/contract documentation finding below was resolved
+before the post-merge check of main `97e27d8`. The real-data entrypoint is documented
+in README and all four modules are integrated. See
+[current verification](interface-verification.md). The original review below is
+retained as historical evidence, rather than an outstanding integration issue.
+
 ## Finding: setup instructions still launch the synthetic interface (P2)
 
 At the reviewed PR head, README says the modules and real dataset are not
@@ -15,8 +21,8 @@ unimplemented placeholder import and says integration is pending.
 The Member 4 follow-up branch corrects README to launch
 `portfolio_service.app:create_real_app`, documents actual data, provider-sector
 labels and optional acquisition, and replaces the placeholder contract with the
-implemented adapter/service wiring. Apply this documentation follow-up before
-using README as the grading/demo entrypoint.
+implemented adapter/service wiring. That documentation follow-up is now included
+in merged main; README launches the real-data grading/demo entrypoint.
 
 ## Code and behavior review
 

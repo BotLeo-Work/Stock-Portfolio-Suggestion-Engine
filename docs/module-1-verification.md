@@ -1,5 +1,15 @@
 # Module 1 verification
 
+## Current integration status
+
+The dataset, optimizer, service and web interface are integrated in merged main
+`97e27d8`. The post-merge run passes 316 Python tests and 8 Node animation tests,
+including real-data rendering and offline end-to-end checks. See
+[final verification](interface-verification.md) and [test results](final-test-results.json).
+The optional `StockAnalysis` fields are present in the merged shared contract.
+
+## Historical Module 1 run
+
 Branch `stock-analysis/download-dataset`. Verified locally on 2026-11-30.
 Environment: Python 3.12.10, NumPy 2.3.5, SciPy 1.17.0, pytest 9.2.0
 (download only: yfinance 1.8.0, pandas 3.1.1).
@@ -66,5 +76,6 @@ per profile and 0 solver failures.
 - The real data has no gaps, duplicates or unsorted rows. Those cleaning paths are
   verified only with synthetic files.
 - These are single-year historical figures, not predictions.
-- `StockAnalysis` optional fields await Member 2's agreement (`docs/stock-analysis-contract.md`).
-- Integration with Member 3's service is not done yet. Full-application acceptance is pending.
+- The optional fields are documented in the [merged shared contract](stock-analysis-contract.md).
+- The original run above preceded service integration; current integration evidence
+  is linked at the top of this document.

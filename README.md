@@ -151,20 +151,32 @@ acquisition. The default UI factory remains a separate labelled fixture.
 python -m pytest -q -ra
 ```
 
-[Final Member 4 verification](docs/interface-verification.md) and
-[machine-readable results](docs/final-test-results.json) record **313 passing tests,
-no failures or skips** in the 2026-11-30 local run, together with the tested
-revision, environment, acceptance criteria, numerical results, and real-data
-browser checks. [Module 1 calculation checks](docs/module-1-verification.md) and
-[optimizer verification](docs/module-2-verification.md) provide earlier evidence.
-The home/table follow-up passes **316 Python tests with no skips**, plus four
-Node scroll-mapping tests; the linked JSON
-retains its original 313-test revision for traceability.
-GitHub Actions runs pytest on Python 3.12 for pushes and pull requests. A local run
-is not evidence that a new, unpushed CI revision has run remotely.
+[Final verification](docs/interface-verification.md) and
+[machine-readable results](docs/final-test-results.json) record the **2026-11-30
+post-merge check of main `97e27d8`**: **316 Python tests passed, no failures or
+skips**, and **8 JavaScript animation tests passed**. A fresh temporary source
+copy with a new virtual environment and installed development requirements also
+passed all 316 Python tests. Real-data browser checks covered all profiles,
+invalid-input recovery, comparison/downside values, hero navigation and motion,
+the continuous background, and a 375px layout without page overflow.
+
+Run the optional JavaScript checks with Node.js 20 or newer:
+
+```bash
+node --test tests/test_home_motion.mjs tests/test_workspace_motion.cjs
+```
+
+[Module 1 calculation checks](docs/module-1-verification.md) and
+[optimizer verification](docs/module-2-verification.md) retain earlier module
+results and link to the current integrated evidence. GitHub Actions runs pytest
+on Python 3.12 for pushes and pull requests; the
+[merged-main run](https://github.com/BotLeo-Work/Stock-Portfolio-Suggestion-Engine/actions/runs/46559170486)
+completed successfully for `97e27d8ea3004071177eb7cf5e52ec254757ebaa`.
+The 8 Node tests are currently local checks, not part of that CI workflow.
+Documentation edits after this verification have not yet run in remote CI.
 
 The [PR #2 review](docs/pr-2-review.md) records the review scope and the setup
-documentation issue corrected by this follow-up.
+documentation issue already corrected in merged main.
 
 ## Limitations
 

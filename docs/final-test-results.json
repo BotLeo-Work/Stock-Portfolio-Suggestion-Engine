@@ -1,22 +1,24 @@
 {
   "date": "2026-11-30",
-  "base_commit": "15e1898150e6f85cd8fe30ef997f3ce2ddd17e68",
-  "branch": "codex/member4-final-verification",
-  "scope": "PR #2 base plus Member 4 documentation, dev-dependency and rendered-table acceptance tests",
-  "command": "python -m pytest -q -ra --junitxml=/tmp/portfolio-final-results.xml",
-  "tests": 313,
+  "base_commit": "97e27d8ea3004071177eb7cf5e52ec254757ebaa",
+  "branch": "codex/final-main-verification",
+  "scope": "Post-PR #3 merged-main application verification; subsequent changes on this branch update documentation only.",
+  "command": "python -m pytest -q -ra --junitxml=/tmp/portfolio-merged-main-results.xml",
+  "tests": 316,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "duration_seconds": 25.32,
+  "duration_seconds": 21.02,
+  "junit_suite_duration_seconds": 20.997,
   "environment": {
     "python": "3.14.6",
-    "platform": "macOS arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
     "Flask": "3.1.3",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
     "pandas": "3.1.1",
-    "pytest": "9.2.0"
+    "pytest": "9.2.0",
+    "node": "v26.12.0"
   },
   "test_counts_by_module": {
     "test_acquire": 8,
@@ -25,6 +27,7 @@
     "test_contracts": 4,
     "test_dataset": 43,
     "test_demo": 6,
+    "test_home": 3,
     "test_integration": 20,
     "test_optimizer": 32,
     "test_optimizer_preview": 15,
@@ -32,15 +35,132 @@
     "test_web": 30,
     "test_web_real_data": 3
   },
-  "source_and_test_sha256": "d4d2dfe2d626d42942d1e17cd724d2a0b92765b876b6434a80c03876166ef534",
-  "source_hash_scope": "Sorted rg --files paths under portfolio_data, portfolio_optimizer, portfolio_service, portfolio_web, tests; each path then file bytes; excludes ignored caches",
-  "remote_ci_for_local_changes": "Not run; changes not pushed",
+  "source_and_test_sha256": "84183d1e0ae9194440a275648759019c9fa096c18f7eb7a96a6ca3c503e10adb",
+  "source_hash_scope": "Sorted rg --files paths under portfolio_data, portfolio_optimizer, portfolio_service, portfolio_web and tests; UTF-8 path + NUL + file bytes + NUL per file. Includes vendored assets; excludes ignored caches and documentation.",
+  "javascript_tests": {
+    "command": "node --test --test-reporter=junit tests/test_home_motion.mjs tests/test_workspace_motion.cjs",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "test_counts_by_file": {
+      "test_home_motion.mjs": 4,
+      "test_workspace_motion.cjs": 4
+    },
+    "coverage": [
+      "Scroll-controlled assembly and reversal",
+      "Repeated reveal/hide",
+      "Reduced-motion changes",
+      "Keyboard focus protection",
+      "Missing IntersectionObserver fallback"
+    ]
+  },
+  "remote_ci": {
+    "head_sha": "97e27d8ea3004071177eb7cf5e52ec254757ebaa",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/BotLeo-Work/Stock-Portfolio-Suggestion-Engine/actions/runs/46559170486",
+    "scope": "Python 3.12 pytest workflow on merged main; Node tests are not included in that workflow."
+  },
+  "remote_ci_for_local_changes": "Merged main CI passed at base_commit. Documentation-only changes on the verification branch have not been pushed or run in remote CI.",
   "isolated_setup_check": {
-    "method": "source copy, new virtualenv, install requirements-dev.txt, run python -m pytest -q -ra",
+    "base_commit": "97e27d8ea3004071177eb7cf5e52ec254757ebaa",
+    "method": "Temporary source copy excluding the existing .venv and caches; new venv; pip install -r requirements-dev.txt; full pytest run. Not a second Git clone or a Windows check.",
+    "tests": 316,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 27.59,
+    "junit_suite_duration_seconds": 27.561
+  },
+  "browser_check": {
+    "entrypoint": "portfolio_service.app:create_real_app",
+    "profiles_at_usd_1000": {
+      "Conservative": {
+        "return_display": "+27.55%",
+        "final_value": "1275.51"
+      },
+      "Balanced": {
+        "return_display": "+54.37%",
+        "final_value": "1543.68"
+      },
+      "Growth": {
+        "return_display": "+57.27%",
+        "final_value": "1572.70"
+      }
+    },
+    "dataset_id": "sha256:157ccdb982fe",
+    "period": "2025-01-02 to 2025-12-31",
+    "checked": [
+      "All three real-data profile submissions, four holdings and provider sector labels",
+      "Equal-weight comparison and 10% decline values",
+      "Negative-input error then successful recovery at 1234.57",
+      "Home retained after submission",
+      "Labelled WebGL sculpture with pause control",
+      "One continuous body gradient, no hero pseudo-background",
+      "Reading guide hidden offscreen, revealed on arrival, hidden again on Home",
+      "375px viewport/document widths match; allocation table scrolls internally"
+    ],
+    "console_errors": 0,
+    "console_warnings": 0
+  },
+  "additional_checks": {
+    "javascript_syntax": "home.js and workspace.js passed node --check",
+    "tokens": "66 base tokens validate",
+    "contrast": "14 documented color pairs meet WCAG AA; this is a color-pair check, not a full accessibility audit",
+    "whitespace": "git diff --check passed"
+  },
+  "limits": [
+    "No new market-data download; verifies frozen files and calculation pipeline, not external provider accuracy.",
+    "Fresh installation tested on macOS arm64/Python 3.14.6; GitHub Actions supplies Python 3.12 evidence, not a Windows desktop test.",
+    "Reduced-motion, focus and missing-observer logic tested automatically; no new manual screen-reader audit.",
+    "Report, slides, Loom URL, team names and members 1\u20133 AI disclosure remain team deliverables."
+  ],
+  "previous_verification": {
+    "date": "2026-11-30",
+    "base_commit": "15e1898150e6f85cd8fe30ef997f3ce2ddd17e68",
+    "branch": "codex/member4-final-verification",
+    "scope": "PR #2 base plus Member 4 documentation, dev-dependency and rendered-table acceptance tests",
+    "command": "python -m pytest -q -ra --junitxml=/tmp/portfolio-final-results.xml",
     "tests": 313,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "duration_seconds": 29.69
+    "duration_seconds": 25.32,
+    "environment": {
+      "python": "3.14.6",
+      "platform": "macOS arm64",
+      "Flask": "3.1.3",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pandas": "3.1.1",
+      "pytest": "9.2.0"
+    },
+    "test_counts_by_module": {
+      "test_acquire": 8,
+      "test_analytics": 14,
+      "test_calculations": 64,
+      "test_contracts": 4,
+      "test_dataset": 43,
+      "test_demo": 6,
+      "test_integration": 20,
+      "test_optimizer": 32,
+      "test_optimizer_preview": 15,
+      "test_service": 74,
+      "test_web": 30,
+      "test_web_real_data": 3
+    },
+    "source_and_test_sha256": "d4d2dfe2d626d42942d1e17cd724d2a0b92765b876b6434a80c03876166ef534",
+    "source_hash_scope": "Sorted rg --files paths under portfolio_data, portfolio_optimizer, portfolio_service, portfolio_web, tests; each path then file bytes; excludes ignored caches",
+    "remote_ci_for_local_changes": "Not run; changes not pushed",
+    "isolated_setup_check": {
+      "method": "source copy, new virtualenv, install requirements-dev.txt, run python -m pytest -q -ra",
+      "tests": 313,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 29.69
+    }
   }
 }
