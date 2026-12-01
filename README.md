@@ -196,6 +196,24 @@ The team must supply these remaining items before submitting the repository URL:
 | Presentation (at most 6 slides / 5 minutes) | Shared deliverable; upload and link here |
 | Loom demonstration (at most 1 minute) | Record and add the URL here |
 
+### Updating the report PDF
+
+Edit `docs/final-report.md` and merge the change into `main`. The **Update report
+PDF** GitHub Actions workflow regenerates and commits `docs/final-report.pdf` to
+`main`. The workflow requires repository Actions to have contents-write permission
+and branch protection to permit its bot to push; check the Actions run if the PDF
+does not update. Changes on feature branches appear in the PDF after merging.
+
+To regenerate locally before opening a pull request:
+
+```bash
+python -m pip install -r requirements-report.txt
+python scripts/render_report.py
+```
+
+Commit both the edited Markdown and regenerated PDF when using the local command.
+The PDF is generated; make text edits in the Markdown source.
+
 AI-use disclosure: Codex assisted with the Member 4 Flask interface, fixture,
 route/rendering tests, CI/setup documentation, design refinements, PR review, and
 integration verification. Members 1–3 should confirm and add their own AI usage
